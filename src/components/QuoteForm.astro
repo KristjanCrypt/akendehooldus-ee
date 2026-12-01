@@ -1,0 +1,190 @@
+---
+import { formContent } from '../content/form';
+import { PHONE, type Locale } from '../content/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const f = formContent[locale];
+
+const i18n = {
+  sending: f.sending,
+  submit: f.submit,
+  tooMany: f.files.tooMany,
+  tooBig: f.files.tooBig,
+  badType: f.files.badType,
+  total: f.files.total,
+  remove: f.files.remove,
+  generic: f.error.generic,
+  notConfigured: f.error.notConfigured,
+  rate: f.error.rate,
+  network: f.error.network,
+  validation: f.error.validation,
+  name: f.name.error,
+  email: f.email.error,
+  phone: f.phone.error,
+  message: f.message.error,
+};
+---
+
+<div class="quote" id="quote">
+  <div class="quote__head">
+    <p class="quote__eyebrow">{f.eyebrow}</p>
+    <p class="quote__intro">{f.intro}</p>
+  </div>
+
+  <form
+    class="quote__form"
+    id="quote-form"
+    data-quote-form
+    data-i18n={JSON.stringify(i18n)}
+    action="/api/quote"
+    method="post"
+    enctype="multipart/form-data"
+    novalidate
+  >
+    <input type="hidden" name="locale" value={locale} />
+
+    <!-- Honeypot: real people never see or fill this. -->
+    <div class="quote__trap" aria-hidden="true">
+      <label for="q-website">Website</label>
+      <input id="q-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="quote__grid">
+      <div class="field">
+        <label class="field__label" for="q-name">{f.name.label} <span class="field__req" aria-hidden="true">*</span></label>
+        <input
+          class="field__input"
+          id="q-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          aria-describedby="q-name-error"
+          placeholder={f.name.placeholder}
+        />
+        <p class="field__error" id="q-name-error" data-error-for="name" hidden></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="q-email">{f.email.label} <span class="field__req" aria-hidden="true">*</span></label>
+        <input
+          class="field__input"
+          id="q-email"
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          required
+          aria-describedby="q-email-error"
+          placeholder={f.email.placeholder}
+        />
+        <p class="field__error" id="q-email-error" data-error-for="email" hidden></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="q-phone">{f.phone.label} <span class="field__req" aria-hidden="true">*</span></label>
+        <input
+          class="field__input"
+          id="q-phone"
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          required
+          aria-describedby="q-phone-error"
+          placeholder={f.phone.placeholder}
+        />
+        <p class="field__error" id="q-phone-error" data-error-for="phone" hidden></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="q-location">
+          {f.location.label} <span class="field__opt">{f.optional}</span>
+        </label>
+        <input
+          class="field__input"
+          id="q-location"
+          name="location"
+          type="text"
+          autocomplete="address-level2"
+          aria-describedby="q-location-hint"
+          placeholder={f.location.placeholder}
+        />
+        <p class="field__hint" id="q-location-hint">{f.location.hint}</p>
+      </div>
+    </div>
+
+    <div class="field field--wide">
+      <div class="field__row">
+        <label class="field__label" for="q-message">{f.message.label} <span class="field__req" aria-hidden="true">*</span></label>
+        <span class="field__count" data-counter aria-hidden="true">{f.message.counter(0, 800)}</span>
+      </div>
+      <textarea
+        class="field__input field__input--area"
+        id="q-message"
+        name="message"
+        rows="5"
+        required
+        maxlength="800"
+        aria-describedby="q-message-hint q-message-error"
+        placeholder={f.message.placeholder}
+        data-message
+      ></textarea>
+      <p class="field__hint" id="q-message-hint">{f.message.hint}</p>
+      <p class="field__error" id="q-message-error" data-error-for="message" hidden></p>
+    </div>
+
+    <div class="field field--wide field--files">
+      <span class="field__label" id="q-files-label">
+        {f.files.label} <span class="field__opt">{f.files.optional}</span>
+      </span>
+      <div class="quote__drop">
+        <input
+          class="quote__fileinput"
+          id="q-files"
+          type="file"
+          name="files"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          aria-labelledby="q-files-label"
+          aria-describedby="q-files-hint q-files-error"
+          data-file-input
+        />
+        <label class="btn btn--ghost quote__pick" for="q-files">{f.files.button}</label>
+        <p class="field__hint" id="q-files-hint">{f.files.hint}</p>
+      </div>
+      <ul class="quote__files" data-file-list></ul>
+      <p class="field__error" id="q-files-error" data-error-for="files" hidden></p>
+    </div>
+
+    <div class="quote__foot">
+      <button class="btn btn--primary btn--large quote__submit" type="submit" data-submit data-bar-watch>
+        <span data-submit-label>{f.submit}</span>
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+
+      <p class="quote__note">
+        <span class="field__req" aria-hidden="true">*</span> {f.requiredNote}
+      </p>
+    </div>
+
+    <p class="quote__alt">
+      {f.phoneAlt} <a href={PHONE.href}>{PHONE.display}</a>
+    </p>
+
+    <p class="quote__privacy">{f.privacy}</p>
+
+    <div class="quote__status" data-status role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="quote__done" data-done hidden>
+    <p class="quote__done-mark" aria-hidden="true">✓</p>
+    <p class="quote__done-title">{f.success.title}</p>
+    <p class="quote__done-text">{f.success.text}</p>
+    <button class="quote__again" type="button" data-again>{f.success.again}</button>
+  </div>
+</div>

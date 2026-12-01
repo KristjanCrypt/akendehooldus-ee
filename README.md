@@ -28,7 +28,9 @@ inventing business facts.
 - **GSAP 3** + **ScrollTrigger** for scroll-driven motion
 - **Lenis** for smooth scrolling (desktop only)
 - **Modern CSS**: custom properties, `clamp()`, grid, `svh`, `overflow-x: clip`
-- No UI framework, no CSS framework, no runtime data fetching
+- **Python 3 stdlib server** (`server/app.py`): serves `dist/` and handles
+  `POST /api/quote` (SMTP). No third-party packages, no new services.
+- No UI framework, no CSS framework
 
 Self-hosted variable font: Inter Tight (SIL Open Font License, see
 `public/fonts/OFL.txt`).
@@ -44,22 +46,24 @@ src/
     Nav.astro                 fixed nav: wordmark, menu trigger, ET/EN/FI
     Menu.astro                fullscreen menu overlay
     Hero.astro                full-viewport media, headline, CTAs, scroll hint
-    Brand.astro               glass/reflection transition moment
-    Services.astro            editorial service list (no card grid)
+    Services.astro            staged service scenes (alternating stills)
+    QuoteForm.astro           quote request form (fields, files, states)
     Fenestra.astro            standalone "Fenestra akende ainuhooldaja" panel
-    Work.astro                staggered macro story grid
-    FinalCta.astro            "Teeme teie aknad korda." + phone CTA
+    FinalCta.astro            contact section that hosts the quote form
     Footer.astro              contact + labelled company-data placeholders
   pages/
     index.astro               ET  → /
     en/index.astro            EN  → /en/  ([TRANSLATION PENDING])
     fi/index.astro            FI  → /fi/  ([TRANSLATION PENDING])
-  scripts/motion.ts           the only client entry point (see below)
+  content/form.ts             form labels, hints, errors and states (ET/EN/FI)
+  scripts/motion.ts           motion entry point (see below)
+  scripts/quote.ts            form behaviour: validation, files, submit states
   styles/global.css           design tokens + all section styles
 public/
   fonts/                      self-hosted woff2 + licence
   media/                      placeholder plates, hero poster + hero loop
-assets/film/                  source plates (not published; kept for reprocessing)
+server/app.py                 static + /api/quote (SMTP, validation, rate limit)
+assets/generated/             generated source plates (not published)
 ```
 
 Section order on the homepage is fixed and mirrors the brief:
@@ -71,10 +75,12 @@ hero → brand transition → services → Fenestra → work detail → final CT
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # static output in dist/
-npm run preview    # serve the build
+npm run preview    # serve the build (no form endpoint)
+npm run serve      # python3 server/app.py — static + quote endpoint
 ```
 
-Node 18+ (tested on Node 22). Nothing else is required to build.
+Node 18+ (tested on Node 22) to build; Python 3.11+ to serve. Nothing else is
+required.
 
 ## Motion
 
@@ -92,7 +98,39 @@ Node 18+ (tested on Node 22). Nothing else is required to build.
   the page usable if a browser throttles animation frames.
 
 Anchor links are intercepted so they work both with Lenis and with native
-scrolling (the final CTA points at `tel:` instead).
+scrolling; the offset is read from the live header height, so `#quote` never
+lands under the fixed nav.
+
+## Quote form
+
+Every “Küsi pakkumist” action (hero, van section, mobile bar) points at
+`#quote`, the form inside the contact section.
+
+- Fields: name, email, phone (required), location (optional), message
+  (required, 800 chars, live counter), up to three photos.
+- Photos: JPEG/PNG/WebP, 5 MB each, 12 MB total — enforced in the browser and
+  again on the server (magic-byte check, not just the declared MIME type).
+- `POST /api/quote` (multipart) validates everything, drops honeypot hits
+  silently and allows 5 requests per IP per 10 minutes.
+- The success panel appears **only** after SMTP accepted the message; a
+  transport failure keeps the typed data and offers the phone number.
+- Without SMTP configuration the endpoint answers `503 not_configured` and the
+  form says so — it never fakes a success.
+
+Mail settings live in `.env` (see `.env.example`, never committed):
+
+| Variable | Meaning |
+| --- | --- |
+| `QUOTE_TO` | fixed recipient, server-side only (default `info@akendehooldus.ee`) |
+| `QUOTE_FROM` | verified sender, e.g. `Akendehooldus <info@akendehooldus.ee>` |
+| `SMTP_HOST` / `SMTP_PORT` | mailbox SMTP host and port |
+| `SMTP_SECURITY` | `starttls` (587), `ssl` (465) or `none` (local testing) |
+| `SMTP_USER` / `SMTP_PASS` | mailbox credentials |
+| `PORT` / `HOST` | listen address (default `127.0.0.1:4321`) |
+| `TRUST_PROXY=1` | trust `CF-Connecting-IP` (set when behind Cloudflare) |
+
+The client's address goes to `Reply-To`; the `From` header is always the
+company sender, so replies reach the customer directly.
 
 ## Content policy
 
@@ -127,7 +165,8 @@ Known limitations of the prototype:
 
 - The hero loop is a slow push-in generated from the still, not real footage.
 - Copy for EN/FI is intentionally missing.
-- No contact form: the only supplied contact channel is the phone.
+- Mail sending needs mailbox credentials in `.env`; until then the form is
+  honest about it and points to the phone.
 - The footer company details are placeholders until the client supplies them.
 
 ## Missing assets

@@ -8,7 +8,8 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "serve": "python3 server/app.py"
   },
   "dependencies": {
     "astro": "^5.2.5",

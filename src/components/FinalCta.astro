@@ -1,26 +1,23 @@
 ---
-import { PHONE, type SiteContent } from '../content/site';
+import QuoteForm from './QuoteForm.astro';
+import { type Locale, type SiteContent } from '../content/site';
 
 interface Props {
   cta: SiteContent['cta'];
+  locale: Locale;
 }
 
-const { cta } = Astro.props;
+const { cta, locale } = Astro.props;
 ---
 
 <section class="cta" id="contact" aria-labelledby="cta-heading">
   <div class="shell">
-    <p class="kicker">{cta.kicker}</p>
-    <h2 class="cta__title" id="cta-heading">{cta.heading}</h2>
-    <p class="cta__text">{cta.text}</p>
+    <header class="cta__head">
+      <p class="kicker">{cta.kicker}</p>
+      <h2 class="cta__title" id="cta-heading">{cta.heading}</h2>
+      <p class="cta__text">{cta.text}</p>
+    </header>
 
-    <div class="cta__actions">
-      <a class="btn btn--primary btn--large" href={PHONE.href} data-bar-watch>
-        {cta.button}
-        <span class="btn__arrow" aria-hidden="true">→</span>
-      </a>
-      <span class="cta__or">{cta.note}</span>
-      <a class="cta__phone" href={PHONE.href}>{PHONE.display}</a>
-    </div>
+    <QuoteForm locale={locale} />
   </div>
 </section>

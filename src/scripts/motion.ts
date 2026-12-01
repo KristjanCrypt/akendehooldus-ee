@@ -112,8 +112,11 @@ function initAnchors(): void {
       if (!target) return;
 
       event.preventDefault();
+      // Land below the fixed header, whatever its current height is.
+      const header = document.querySelector<HTMLElement>('.nav');
+      const clearance = (header?.getBoundingClientRect().height ?? 72) + 14;
       if (lenis) {
-        lenis.scrollTo(target, { offset: -72, duration: 1.15 });
+        lenis.scrollTo(target, { offset: -clearance, duration: 1.15 });
       } else {
         target.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
@@ -199,22 +202,36 @@ function initSceneMotion(): void {
 
 function initContactBar(): void {
   const bar = document.querySelector<HTMLElement>('.contactbar');
-  const watchers = gsap.utils.toArray<HTMLElement>('[data-bar-watch]');
-  if (!bar || !watchers.length) return;
+  if (!bar) return;
+
+  const buttons = gsap.utils.toArray<HTMLElement>('[data-bar-watch]');
+  const form = document.querySelector<HTMLElement>('.quote');
+  if (!buttons.length && !form) return;
 
   const visible = new Set<Element>();
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      });
-      bar.classList.toggle('is-hidden', visible.size > 0);
-    },
-    { threshold: 0.55 },
-  );
+  const sync = (): void => {
+    bar.classList.toggle('is-hidden', visible.size > 0);
+  };
 
-  watchers.forEach((watcher) => observer.observe(watcher));
+  const watch = (element: Element, threshold: number): void => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        sync();
+      },
+      { threshold },
+    );
+    observer.observe(element);
+  };
+
+  // Buttons: hide once they are properly in view.
+  buttons.forEach((button) => watch(button, 0.55));
+  // The form itself: the bar would sit on the message field while typing,
+  // so it steps aside as soon as the form is on screen.
+  if (form) watch(form, 0.08);
 }
 
 function initParallax(): void {

@@ -1,0 +1,267 @@
+const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
+const MAX_FILE = 5 * 1024 * 1024;
+const MAX_TOTAL = 12 * 1024 * 1024;
+const MAX_FILES = 3;
+const MAX_MESSAGE = 800;
+
+type Strings = Record<string, string>;
+
+function initQuoteForm(form: HTMLFormElement): void {
+  const i18n: Strings = JSON.parse(form.dataset.i18n ?? '{}');
+  const fileInput = form.querySelector<HTMLInputElement>('[data-file-input]');
+  const fileList = form.querySelector<HTMLElement>('[data-file-list]');
+  const counter = form.querySelector<HTMLElement>('[data-counter]');
+  const message = form.querySelector<HTMLTextAreaElement>('[data-message]');
+  const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+  const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+  const status = form.querySelector<HTMLElement>('[data-status]');
+  const done = document.querySelector<HTMLElement>('[data-done]');
+  const again = document.querySelector<HTMLButtonElement>('[data-again]');
+
+  if (!fileInput || !fileList || !submit || !status || !done || !message) return;
+
+  const picked: File[] = [];
+  let busy = false;
+
+  /* ---------------------------------------------------------- helpers */
+
+  const fieldOf = (name: string): HTMLInputElement | HTMLTextAreaElement | null =>
+    form.querySelector(`[name="${name}"]`);
+
+  const errorBox = (name: string): HTMLElement | null =>
+    form.querySelector(`[data-error-for="${name}"]`);
+
+  const setError = (name: string, text: string | null): void => {
+    const box = errorBox(name);
+    const input = fieldOf(name);
+    if (!box) return;
+    box.textContent = text ?? '';
+    box.hidden = !text;
+    if (input) {
+      if (text) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+  };
+
+  const clearErrors = (): void => {
+    form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((box) => {
+      box.hidden = true;
+      box.textContent = '';
+    });
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+  };
+
+  const say = (text: string, tone: 'error' | 'info' = 'error'): void => {
+    status.textContent = text;
+    status.dataset.tone = tone;
+    status.hidden = !text;
+  };
+
+  const totalSize = (): number => picked.reduce((sum, file) => sum + file.size, 0);
+
+  const renderFiles = (): void => {
+    fileList.innerHTML = '';
+    picked.forEach((file, index) => {
+      const item = document.createElement('li');
+      item.className = 'quote__file';
+
+      const name = document.createElement('span');
+      name.className = 'quote__file-name';
+      name.textContent = file.name;
+
+      const size = document.createElement('span');
+      size.className = 'quote__file-size';
+      size.textContent = `${(file.size / 1024).toFixed(0)} kB`;
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'quote__file-remove';
+      remove.textContent = i18n.remove ?? 'Remove';
+      remove.setAttribute('aria-label', `${i18n.remove ?? 'Remove'}: ${file.name}`);
+      remove.addEventListener('click', () => {
+        picked.splice(index, 1);
+        renderFiles();
+        setError('files', null);
+      });
+
+      item.append(name, size, remove);
+      fileList.append(item);
+    });
+    fileList.hidden = picked.length === 0;
+  };
+
+  /* ----------------------------------------------------------- events */
+
+  const updateCount = (): void => {
+    if (counter) counter.textContent = `${message.value.length} / ${MAX_MESSAGE}`;
+  };
+  message.addEventListener('input', updateCount);
+  updateCount();
+
+  // A field stops looking broken as soon as the visitor starts fixing it.
+  (['name', 'email', 'phone', 'message'] as const).forEach((key) => {
+    fieldOf(key)?.addEventListener('input', () => setError(key, null));
+  });
+
+  fileInput.addEventListener('change', () => {
+    const incoming = Array.from(fileInput.files ?? []);
+    let problem: string | null = null;
+
+    for (const file of incoming) {
+      if (picked.length >= MAX_FILES) {
+        problem = i18n.tooMany ?? null;
+        break;
+      }
+      if (!ALLOWED.includes(file.type)) {
+        problem = i18n.badType ?? null;
+        continue;
+      }
+      if (file.size > MAX_FILE) {
+        problem = i18n.tooBig ?? null;
+        continue;
+      }
+      if (totalSize() + file.size > MAX_TOTAL) {
+        problem = i18n.total ?? null;
+        continue;
+      }
+      if (picked.some((f) => f.name === file.name && f.size === file.size)) continue;
+      picked.push(file);
+    }
+
+    // Allow picking the same file again after removing it.
+    fileInput.value = '';
+    renderFiles();
+    setError('files', problem);
+  });
+
+  /* ------------------------------------------------------- validation */
+
+  const emailOk = (value: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+
+  const phoneOk = (value: string): boolean => {
+    const digits = value.replace(/\D/g, '');
+    return /^[+0-9()\s.-]+$/.test(value) && digits.length >= 6 && digits.length <= 15;
+  };
+
+  const validate = (): Record<string, string> => {
+    const errors: Record<string, string> = {};
+    const name = fieldOf('name')?.value.trim() ?? '';
+    const email = fieldOf('email')?.value.trim() ?? '';
+    const phone = fieldOf('phone')?.value.trim() ?? '';
+    const body = message.value.trim();
+
+    if (name.length < 2) errors.name = 'required';
+    if (!emailOk(email)) errors.email = 'invalid';
+    if (!phoneOk(phone)) errors.phone = 'invalid';
+    if (body.length < 2) errors.message = 'required';
+    if (picked.length > MAX_FILES) errors.files = 'too_many';
+
+    return errors;
+  };
+
+  // The server answers with codes; the wording stays in the page language.
+  const codeText: Record<string, Record<string, string>> = {
+    name: { required: i18n.name ?? '', too_long: i18n.name ?? '' },
+    email: { required: i18n.email ?? '', invalid: i18n.email ?? '' },
+    phone: { required: i18n.phone ?? '', invalid: i18n.phone ?? '' },
+    message: { required: i18n.message ?? '', too_long: i18n.message ?? '' },
+    location: { too_long: i18n.validation ?? '' },
+    files: {
+      too_many: i18n.tooMany ?? '',
+      too_big: i18n.tooBig ?? '',
+      type: i18n.badType ?? '',
+      total: i18n.total ?? '',
+    },
+  };
+
+  const showErrors = (errors: Record<string, string>): void => {
+    Object.entries(errors).forEach(([field, code]) =>
+      setError(field, codeText[field]?.[code] ?? i18n.validation ?? ''),
+    );
+    const first = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+    first?.focus({ preventScroll: false });
+    first?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+
+  const setBusy = (state: boolean): void => {
+    busy = state;
+    submit.disabled = state;
+    form.setAttribute('aria-busy', String(state));
+    if (submitLabel) submitLabel.textContent = state ? (i18n.sending ?? '…') : (i18n.submit ?? 'Send');
+  };
+
+  /* ----------------------------------------------------------- submit */
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (busy) return;
+
+    clearErrors();
+    say('');
+
+    const errors = validate();
+    if (Object.keys(errors).length > 0) {
+      showErrors(errors);
+      say(i18n.validation ?? '', 'error');
+      return;
+    }
+
+    const payload = new FormData();
+    (['name', 'email', 'phone', 'location'] as const).forEach((key) => {
+      payload.append(key, fieldOf(key)?.value.trim() ?? '');
+    });
+    payload.append('message', message.value.trim());
+    payload.append('locale', fieldOf('locale')?.value ?? 'et');
+    payload.append('website', fieldOf('website')?.value ?? '');
+    picked.forEach((file) => payload.append('files', file, file.name));
+
+    setBusy(true);
+
+    fetch(form.action, {
+      method: 'POST',
+      body: payload,
+      headers: { Accept: 'application/json' },
+    })
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (response.ok && data.ok === true) {
+          form.hidden = true;
+          done.hidden = false;
+          done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          return;
+        }
+        if (response.status === 429) {
+          say(data.message ?? i18n.rate ?? '', 'error');
+        } else if (data.code === 'not_configured') {
+          say(i18n.notConfigured ?? '', 'error');
+        } else if (data.errors && typeof data.errors === 'object') {
+          showErrors(data.errors as Record<string, string>);
+          say(i18n.validation ?? '', 'error');
+        } else {
+          say(i18n.generic ?? '', 'error');
+        }
+      })
+      .catch(() => {
+        say(i18n.network ?? '', 'error');
+      })
+      .finally(() => {
+        setBusy(false);
+      });
+  });
+
+  again?.addEventListener('click', () => {
+    form.reset();
+    picked.length = 0;
+    renderFiles();
+    updateCount();
+    clearErrors();
+    say('');
+    done.hidden = true;
+    form.hidden = false;
+    form.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    fieldOf('name')?.focus({ preventScroll: true });
+  });
+}
+
+const quoteForm = document.querySelector<HTMLFormElement>('[data-quote-form]');
+if (quoteForm) initQuoteForm(quoteForm);

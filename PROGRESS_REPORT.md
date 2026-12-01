@@ -180,3 +180,32 @@ Mõlemad soojalt gradeeritud (`rs +0.04 / bs −0.025`), et sobida ülejäänud 
 **Mobiilijalus:** ümber ehitatud kaheks veeruks. Järjekord: bränd + lühikirjeldus → klikatav number → menüü ja keel kõrvuti → autoriõigus + Fenestra rida. ET/EN/FI ühel real (`flex-wrap: nowrap`), lingiread said 0,32 rem vertikaalse puuteala ilma kõrgust kasvatamata. Jalus kannab ise kontaktiriba vahe (`padding-bottom: 4.9rem + safe-area-inset-bottom`), `body` padding eemaldati — nii ei jää erinevat tooni riba. Mõõdetud: riba nähtavana jääb jaluse viimase rea ja riba vahele **15 px**, kattumist ei ole.
 
 **Kontrollid:** build OK, `tsc --noEmit` puhas, ET/EN/FI 200, 360 / 390 / 412 px — horisontaalset kerimist 0 px, keelerida ühel real (34 px), telefonilink `tel:` ja keeled `/`, `/en/`, `/fi/` töötavad. Hero triiv, parallax ja klapp-avanemine kontrollitud töötavana.
+
+---
+
+## 12. Pakkumispäringu vorm + serveripoolne e-post (kuues pass)
+
+**Vorm:** uus `QuoteForm.astro` lehe lõpu kontaktiossa (`#quote`). Väljad: eesnimi/perekonnanimi, e-post, telefon, objekti asukoht (valikuline, vihje „Linn või vald“), sõnum (kuni 800 tähte, elav loendur), kuni 3 fotot (JPEG/PNG/WebP, 5 MB igaüks, 12 MB kokku). Kõik sildid, vihjed, vead ja olekud on ET/EN/FI (`src/content/form.ts`).
+
+**Nupud:** hero, tööbussi sektsiooni ja mobiili kontaktiriba „Küsi pakkumist“ viivad `#quote`-le. Ankru offset loetakse päise tegelikust kõrgusest, seega pealkiri ei jää fikseeritud päise alla. Helista-nupud ja `tel:` lingid avavad endiselt +372 5633 4505.
+
+**Server:** `server/app.py` (Pythoni standardteek, uusi sõltuvusi ega tasulisi teenuseid ei lisatud). Serveerib `dist/` ja võtab vastu `POST /api/quote`:
+- valideerib kõik väljad uuesti serveris (e-post, telefon 6–15 numbrit, sõnum ≤800);
+- failid: ≤3, ≤5 MB, ≤12 MB kokku, tüüp kontrollitud **magic bytes**-idega, mitte ainult MIME-iga;
+- honeypot `website` — täidetud väljaga päring vastatakse 200-ga, kuid visatakse vaikselt ära;
+- sageduspiirang 5 päringut / IP / 10 min (429);
+- `CF-Connecting-IP` usaldatakse ainult `TRUST_PROXY=1` korral;
+- kiri: `From` = ettevõtte aadress (`QUOTE_FROM`), `To` = serveris fikseeritud `QUOTE_TO`, `Reply-To` = kliendi e-post; keha sisaldab nime, e-posti, telefoni, asukohta, sõnumit, keelt ja manuseid.
+
+**Olekud:** „Saadan…“ + disabled nupp + `aria-busy`; õnnestumisteade ainult pärast SMTP kinnitust; vea korral tekst, andmed alles, uuesti proovimine ja telefoninumber. Ilma SMTP seadistuseta vastab server `503 not_configured` — võltsitud õnnestumist ei ole.
+
+**Testid (lokaalne SMTP-testserver, port 2525):**
+- päring fotoga → kiri kohal (From/To/Reply-To õiged, manus 67 862 baiti, tekst väljadega);
+- fotota päring → OK; 4 faili → `too_many`; vale tüüp → `type`; 6 MB → `too_big`; 801 tähte → `too_long`; vale e-post/telefon → `invalid`;
+- honeypot → 200, kirja ei saadetud; sama IP 6. päring → 429;
+- topeltvajutus aeglase SMTP ajal → ainult üks kiri (9 → 10);
+- SMTP maas → veateade, andmed alles, nupp taasaktiivne; SMTP tagasi → kordus õnnestus;
+- seadistamata server → „Vormi saatmine ei ole veel seadistatud“ (ei mingit õnnestumist);
+- ET/EN/FI vormid, 360/390/412 px ilma horisontaalse kerimiseta, mobiili kontaktiriba peitub vormi juures.
+
+**Seis:** e-post on **koodina täielikult ühendatud ja testitud**, kuid päris postkasti saatmiseks on vaja `.env`-i SMTP andmeid (`.env.example` olemas, `.env` on gitignore'is). Avalik demo vastab seetõttu ausalt `not_configured` + telefoninumber.
