@@ -6,27 +6,32 @@ interface Props {
 }
 
 const { services } = Astro.props;
+const index = (i: number): string => String(i + 1).padStart(2, '0');
 ---
 
 <section class="services section" id="services" aria-labelledby="services-heading">
   <div class="shell">
     <header class="services__head">
-      <p class="kicker" data-reveal>{services.kicker}</p>
-      <h2 class="services__heading" id="services-heading" data-reveal>{services.heading}</h2>
+      <p class="kicker">{services.kicker}</p>
+      <h2 class="services__heading" id="services-heading">{services.heading}</h2>
     </header>
 
     <ol class="services__list">
       {
-        services.items.map((item) => (
+        services.items.map((item, i) => (
           <li class="service">
             <div class="service__row">
-              <h3 class="service__name">{item.name}</h3>
+              <span class="service__index" aria-hidden="true">{index(i)}</span>
+              <div class="service__text">
+                <h3 class="service__name">{item.name}</h3>
+                <p class="service__desc">{item.description}</p>
+              </div>
               <figure class="service__media" data-reveal>
                 <img
                   src={item.image}
                   alt={item.alt}
                   width="1200"
-                  height="686"
+                  height="750"
                   loading="lazy"
                   decoding="async"
                 />

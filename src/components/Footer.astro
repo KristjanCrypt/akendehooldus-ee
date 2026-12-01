@@ -1,5 +1,5 @@
 ---
-import { content, PHONE, type Locale } from '../content/site';
+import { content, LOCALES, PHONE, type Locale } from '../content/site';
 
 interface Props {
   locale: Locale;
@@ -7,17 +7,15 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = content[locale];
-const isEstonian = locale === 'et';
+const home = locale === 'et' ? '/' : `/${locale}/`;
 ---
 
 <footer class="footer" id="footer">
   <div class="shell">
     <div class="footer__grid">
       <div>
-        <a class="footer__brand" href={isEstonian ? '/' : `/${locale}/`}>
-          akendehooldus<span>.ee</span>
-        </a>
-        {isEstonian && <p class="footer__line">{c.menu.note}</p>}
+        <a class="footer__brand" href={home}>akendehooldus<span>.ee</span></a>
+        <p class="footer__line">{c.menu.note}</p>
       </div>
 
       <div>
@@ -25,37 +23,30 @@ const isEstonian = locale === 'et';
         <a class="footer__phone" href={PHONE.href}>{PHONE.display}</a>
       </div>
 
-      {
-        isEstonian && (
-          <>
-            <div>
-              <p class="footer__label">{c.footer.menuLabel}</p>
-              <nav class="footer__links" aria-label={c.footer.menuLabel}>
-                {c.nav.links.map((link) => (
-                  <a href={link.href}>{link.label}</a>
-                ))}
-              </nav>
-            </div>
+      <div>
+        <p class="footer__label">{c.footer.menuLabel}</p>
+        <nav class="footer__links" aria-label={c.footer.menuLabel}>
+          {c.nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
+        </nav>
+      </div>
 
-            <div>
-              <p class="footer__label">{c.footer.detailsLabel}</p>
-              <dl class="footer__details">
-                {c.footer.details.map((detail) => (
-                  <div class="footer__detail">
-                    <dt>{detail.label}</dt>
-                    <dd class="footer__placeholder">{detail.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </>
-        )
-      }
+      <div>
+        <p class="footer__label">{c.footer.langLabel}</p>
+        <nav class="footer__links" aria-label={c.footer.langLabel}>
+          {
+            LOCALES.map((item) => (
+              <a href={item.href} aria-current={item.code === locale ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
     </div>
 
     <div class="footer__bottom">
       <span>{c.footer.copyright}</span>
-      {isEstonian && <span>Fenestra akende ainuhooldaja</span>}
+      <span>{c.footer.fenestraLine}</span>
     </div>
   </div>
 </footer>

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Menu from '../components/Menu.astro';
 import Footer from '../components/Footer.astro';
+import ContactBar from '../components/ContactBar.astro';
 import { content, SITE_URL, type Locale } from '../content/site';
 
 interface Props {
@@ -17,7 +18,7 @@ interface Props {
 const { locale, title, description, path, minimal = false } = Astro.props;
 const c = content[locale];
 const canonical = new URL(path, SITE_URL).href;
-const ogImage = new URL('/media/og-placeholder.jpg', SITE_URL).href;
+const ogImage = new URL('/media/og-image.jpg', SITE_URL).href;
 ---
 
 <!doctype html>
@@ -81,6 +82,7 @@ const ogImage = new URL('/media/og-placeholder.jpg', SITE_URL).href;
     </main>
 
     <Footer locale={locale} />
+    {!minimal && <ContactBar bar={c.contactBar} />}
 
     <script>
       import '../scripts/motion.ts';

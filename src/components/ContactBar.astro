@@ -1,0 +1,16 @@
+---
+import { PHONE, type SiteContent } from '../content/site';
+
+interface Props {
+  bar: SiteContent['contactBar'];
+}
+
+const { bar } = Astro.props;
+---
+
+<div class="contactbar" role="region" aria-label={bar.label}>
+  <a class="contactbar__call" href={PHONE.href}>
+    {bar.call}
+  </a>
+  <a class="contactbar__quote" href="#contact">{bar.quote}</a>
+</div>

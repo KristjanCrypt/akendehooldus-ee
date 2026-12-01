@@ -10,11 +10,12 @@ const { cta } = Astro.props;
 
 <section class="cta" id="contact" aria-labelledby="cta-heading">
   <div class="shell">
-    <p class="kicker" data-reveal>{cta.kicker}</p>
-    <h2 class="cta__title" id="cta-heading" data-reveal>{cta.heading}</h2>
+    <p class="kicker">{cta.kicker}</p>
+    <h2 class="cta__title" id="cta-heading">{cta.heading}</h2>
+    <p class="cta__text">{cta.text}</p>
 
-    <div class="cta__actions" data-reveal>
-      <a class="btn btn--primary" href={PHONE.href}>
+    <div class="cta__actions">
+      <a class="btn btn--primary btn--large" href={PHONE.href}>
         {cta.button}
         <span class="btn__arrow" aria-hidden="true">→</span>
       </a>

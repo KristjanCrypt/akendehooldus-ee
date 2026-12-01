@@ -1,21 +1,19 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Hero from '../../components/Hero.astro';
-import Brand from '../../components/Brand.astro';
-import Services from '../../components/Services.astro';
-import Fenestra from '../../components/Fenestra.astro';
-import Work from '../../components/Work.astro';
-import FinalCta from '../../components/FinalCta.astro';
-import { content } from '../../content/site';
+import Base from "../../layouts/Base.astro";
+import Hero from "../../components/Hero.astro";
+import Trust from "../../components/Trust.astro";
+import Services from "../../components/Services.astro";
+import Fenestra from "../../components/Fenestra.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import { content } from "../../content/site";
 
 const c = content.fi;
 ---
 
 <Base locale="fi" title={c.meta.title} description={c.meta.description} path="/fi/">
   <Hero hero={c.hero} />
-  <Brand brand={c.brand} />
+  <Trust trust={c.trust} />
   <Services services={c.services} />
   <Fenestra fenestra={c.fenestra} />
-  <Work work={c.work} />
   <FinalCta cta={c.cta} />
 </Base>

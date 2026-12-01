@@ -1,12 +1,9 @@
 /**
  * Single typed source of truth for all page copy.
  *
- * Content policy (see spec/SPEC.md): only facts supplied by the client are
- * allowed here. Anything else is either omitted or an explicit, searchable
- * `[PLACEHOLDER: …]` marker.
- *
- * Three locales are populated: ET (client language), EN and FI (translations
- * of the same supplied facts — no new claims were introduced).
+ * Content policy: only facts supplied by the client are allowed here. Unknown
+ * company details (legal name, registry code, address, e-mail) are not rendered
+ * at all — see Footer.astro. No testimonials, years, prices or guarantees.
  */
 
 export const SITE_URL = 'https://akendehooldus.ee';
@@ -20,8 +17,6 @@ export const PHONE = {
   /** Built from the display value so the dial string can never drift. */
   href: `tel:${PHONE_DISPLAY.replace(/\s/g, '')}`,
 } as const;
-
-export const TRANSLATION_PENDING = '[TRANSLATION PENDING]';
 
 export type Locale = 'et' | 'en' | 'fi';
 
@@ -45,21 +40,10 @@ export interface NavLink {
 export interface ServiceItem {
   /** Service name exactly as supplied by the client. */
   name: string;
+  /** One sentence: which problem the service solves. */
+  description: string;
   image: string;
   alt: string;
-}
-
-export interface WorkItem {
-  caption: string;
-  image: string;
-  alt: string;
-  /** Vertical offset class for the staggered editorial grid. */
-  offset?: boolean;
-}
-
-export interface FooterDetail {
-  label: string;
-  value: string;
 }
 
 export interface SiteContent {
@@ -78,18 +62,25 @@ export interface SiteContent {
     posterAlt: string;
     video: string;
   };
-  brand: { line: string; caption: string; image: string; alt: string };
+  trust: {
+    kicker: string;
+    heading: string;
+    text: string;
+    cta: string;
+    phoneNote: string;
+    image: string;
+    alt: string;
+  };
   services: { kicker: string; heading: string; items: ServiceItem[] };
   fenestra: { kicker: string; line: string };
-  work: { kicker: string; heading: string; items: WorkItem[] };
-  cta: { kicker: string; heading: string; button: string; note: string };
+  cta: { kicker: string; heading: string; text: string; button: string; note: string };
+  contactBar: { call: string; quote: string; label: string };
   footer: {
     contactLabel: string;
     menuLabel: string;
     langLabel: string;
-    detailsLabel: string;
-    details: FooterDetail[];
     copyright: string;
+    fenestraLine: string;
   };
 }
 
@@ -98,19 +89,13 @@ export interface SiteContent {
 const IMG = {
   hero: '/media/hero-poster.jpg',
   video: '/media/hero-loop.mp4',
-  brand: '/media/brand-glass.jpg',
+  van: '/media/van-real.jpg',
   services: [
     '/media/service-01.jpg',
     '/media/service-02.jpg',
     '/media/service-03.jpg',
     '/media/service-04.jpg',
     '/media/service-05.jpg',
-  ],
-  work: [
-    '/media/work-01.jpg',
-    '/media/work-02.jpg',
-    '/media/work-03.jpg',
-    '/media/work-04.jpg',
   ],
 } as const;
 
@@ -130,7 +115,6 @@ const et: SiteContent = {
     links: [
       { label: 'Teenused', href: '#services' },
       { label: 'Fenestra', href: '#fenestra' },
-      { label: 'Töö detailid', href: '#work' },
       { label: 'Kontakt', href: '#contact' },
     ],
   },
@@ -150,11 +134,14 @@ const et: SiteContent = {
       'Hämaras kaubik klaasmaja ees, märg kivitänav peegeldab akendest tulevat sooja valgust.',
     video: IMG.video,
   },
-  brand: {
-    line: 'Valgus läbi klaasi.',
-    caption: 'akendehooldus.ee',
-    image: IMG.brand,
-    alt: 'Vihmapiisad aknaklaasil, taga paistab soe toavalgus.',
+  trust: {
+    kicker: 'akendehooldus.ee',
+    heading: 'Päris töö. Kohalik teenus.',
+    text: 'Akende remont, hooldus ja reguleerimine. Küsi pakkumist ja lepime aja kokku.',
+    cta: 'Küsi pakkumist',
+    phoneNote: 'või helista',
+    image: IMG.van,
+    alt: 'Akendehooldus.ee tööbuss parklas: tume Volkswagen Transporter oranžide kirjadega „AKENDEHOOLDUS.EE“ ja telefoninumbriga.',
   },
   services: {
     kicker: 'Teenused',
@@ -162,26 +149,32 @@ const et: SiteContent = {
     items: [
       {
         name: 'Akende remont ja hooldus',
+        description: 'Kui aken ei sulgu, ei avane või jääb kinni, remondime ja hooldame selle.',
         image: IMG.services[0],
         alt: 'Käsitööline reguleerib akna hinge kruvikeerajaga, väljas sinine hämarus.',
       },
       {
         name: 'Akende reguleerimine',
+        description:
+          'Longanud aken ei sulgu enam tihedalt — reguleerime, kuni käib kergelt ja sulgub.',
         image: IMG.services[1],
         alt: 'Akna sulgumismehhanism ja liigendid lähivõttes.',
       },
       {
         name: 'Tihendite vahetus',
+        description: 'Kulunud tihend laseb tuult ja vett sisse. Vahetame selle uue vastu.',
         image: IMG.services[2],
         alt: 'Vana tihend asendatakse uue musta profiiliga, käed ja tööriist fookuses.',
       },
       {
         name: 'Klaaspakettide vahetus',
+        description: 'Udune või katkine klaas vahetatakse — raam jääb alles.',
         image: IMG.services[3],
         alt: 'Uus klaaspakett tõstetakse raami, klaasis peegeldub sinine taevas.',
       },
       {
         name: 'Silikoonimistööd',
+        description: 'Prahindunud vuugid lasevad vett läbi. Teeme uued ja puhtad.',
         image: IMG.services[4],
         alt: 'Silikoonipüstoliga tõmmatakse aknaraami serva ühtlane vuuk.',
       },
@@ -191,52 +184,20 @@ const et: SiteContent = {
     kicker: 'Fenestra',
     line: 'Fenestra akende ainuhooldaja',
   },
-  work: {
-    kicker: 'Töö detailid',
-    heading: 'Lähemalt.',
-    items: [
-      {
-        caption: 'Mehhanism',
-        image: IMG.work[0],
-        alt: 'Akna käepide ja alumiiniumraam hämaras, soe valgus seest.',
-      },
-      {
-        caption: 'Tihend',
-        image: IMG.work[1],
-        alt: 'Vihmapiisad aknaklaasil, taga terav soe valgus.',
-        offset: true,
-      },
-      {
-        caption: 'Reguleerimine',
-        image: IMG.work[2],
-        alt: 'Aknaraami ja -laua detail värskelt tihendatud servaga.',
-      },
-      {
-        caption: 'Klaas',
-        image: IMG.work[3],
-        alt: 'Klaasfassaad märjal terrassil, peegeldused ja udu.',
-        offset: true,
-      },
-    ],
-  },
   cta: {
     kicker: 'Kontakt',
-    heading: 'Teeme teie aknad korda.',
-    button: 'VÕTA ÜHENDUST',
-    note: 'Helista',
+    heading: 'Kas aken ei tööta nagu peab?',
+    text: 'Helista või küsi pakkumist.',
+    button: 'KÜSI PAKKUMIST',
+    note: 'või helista',
   },
+  contactBar: { call: 'Helista', quote: 'Küsi pakkumist', label: 'Kiirkontakt' },
   footer: {
     contactLabel: 'Kontakt',
     menuLabel: 'Menüü',
     langLabel: 'Keel',
-    detailsLabel: 'Ettevõtte andmed',
-    details: [
-      { label: 'Juriidiline nimi', value: '[PLACEHOLDER: juriidiline nimi]' },
-      { label: 'Registrikood', value: '[PLACEHOLDER: registrikood]' },
-      { label: 'Aadress', value: '[PLACEHOLDER: aadress]' },
-      { label: 'E-post', value: '[PLACEHOLDER: e-post]' },
-    ],
     copyright: '© akendehooldus.ee',
+    fenestraLine: 'Fenestra akende ainuhooldaja',
   },
 };
 
@@ -256,7 +217,6 @@ const en: SiteContent = {
     links: [
       { label: 'Services', href: '#services' },
       { label: 'Fenestra', href: '#fenestra' },
-      { label: 'Work details', href: '#work' },
       { label: 'Contact', href: '#contact' },
     ],
   },
@@ -276,11 +236,14 @@ const en: SiteContent = {
       'A van in front of a glass house at dusk, the wet stone driveway reflecting warm light from the windows.',
     video: IMG.video,
   },
-  brand: {
-    line: 'Light through glass.',
-    caption: 'akendehooldus.ee',
-    image: IMG.brand,
-    alt: 'Rain droplets on a window pane with warm interior light behind.',
+  trust: {
+    kicker: 'akendehooldus.ee',
+    heading: 'Real work. Local service.',
+    text: 'Window repair, maintenance and adjustment. Ask for a quote and we will agree on a time.',
+    cta: 'Request a quote',
+    phoneNote: 'or call',
+    image: IMG.van,
+    alt: 'The akendehooldus.ee work van in a car park: a dark Volkswagen Transporter with orange lettering and a phone number.',
   },
   services: {
     kicker: 'Services',
@@ -288,26 +251,31 @@ const en: SiteContent = {
     items: [
       {
         name: 'Window repair and maintenance',
+        description: 'If a window will not close, open or keeps sticking, we repair and maintain it.',
         image: IMG.services[0],
         alt: 'A craftsman adjusting a window hinge with a screwdriver, blue dusk outside.',
       },
       {
         name: 'Window adjustment',
+        description: 'A window that has dropped no longer seals — we adjust it until it moves freely.',
         image: IMG.services[1],
         alt: 'Close-up of a window closing mechanism and its fittings.',
       },
       {
         name: 'Seal replacement',
+        description: 'A worn seal lets in draughts and water. We replace it.',
         image: IMG.services[2],
         alt: 'An old seal being replaced with a new black profile, hands and tool in focus.',
       },
       {
         name: 'Glazing unit replacement',
+        description: 'Fogged or broken glass is replaced; the frame stays.',
         image: IMG.services[3],
         alt: 'A new glazing unit lifted into the frame, blue sky reflected in the glass.',
       },
       {
         name: 'Silicone sealing works',
+        description: 'Old joints let water through. We renew them.',
         image: IMG.services[4],
         alt: 'A silicone gun laying an even bead along the edge of a window frame.',
       },
@@ -317,52 +285,20 @@ const en: SiteContent = {
     kicker: 'Fenestra',
     line: 'The sole maintenance partner for Fenestra windows',
   },
-  work: {
-    kicker: 'Work details',
-    heading: 'Closer.',
-    items: [
-      {
-        caption: 'Mechanism',
-        image: IMG.work[0],
-        alt: 'Window handle and aluminium frame at dusk, warm light from inside.',
-      },
-      {
-        caption: 'Seal',
-        image: IMG.work[1],
-        alt: 'Rain droplets on window glass with a sharp warm light behind.',
-        offset: true,
-      },
-      {
-        caption: 'Adjustment',
-        image: IMG.work[2],
-        alt: 'Detail of a window frame and sill with a freshly sealed edge.',
-      },
-      {
-        caption: 'Glass',
-        image: IMG.work[3],
-        alt: 'Glass facade on a wet terrace, reflections and mist.',
-        offset: true,
-      },
-    ],
-  },
   cta: {
     kicker: 'Contact',
-    heading: "Let's put your windows right.",
-    button: 'GET IN TOUCH',
-    note: 'Call',
+    heading: 'Is a window not working as it should?',
+    text: 'Call or ask for a quote.',
+    button: 'REQUEST A QUOTE',
+    note: 'or call',
   },
+  contactBar: { call: 'Call', quote: 'Get a quote', label: 'Quick contact' },
   footer: {
     contactLabel: 'Contact',
     menuLabel: 'Menu',
     langLabel: 'Language',
-    detailsLabel: 'Company details',
-    details: [
-      { label: 'Legal name', value: '[PLACEHOLDER: legal name]' },
-      { label: 'Registration code', value: '[PLACEHOLDER: registration code]' },
-      { label: 'Address', value: '[PLACEHOLDER: address]' },
-      { label: 'E-mail', value: '[PLACEHOLDER: e-mail]' },
-    ],
     copyright: '© akendehooldus.ee',
+    fenestraLine: 'The sole maintenance partner for Fenestra windows',
   },
 };
 
@@ -382,7 +318,6 @@ const fi: SiteContent = {
     links: [
       { label: 'Palvelut', href: '#services' },
       { label: 'Fenestra', href: '#fenestra' },
-      { label: 'Työn yksityiskohdat', href: '#work' },
       { label: 'Yhteystiedot', href: '#contact' },
     ],
   },
@@ -402,11 +337,14 @@ const fi: SiteContent = {
       'Pakettiauto lasitalon edessä hämärässä, märkä kivipiha heijastaa ikkunoista tulevaa lämmintä valoa.',
     video: IMG.video,
   },
-  brand: {
-    line: 'Valoa lasin läpi.',
-    caption: 'akendehooldus.ee',
-    image: IMG.brand,
-    alt: 'Sadepisaroita ikkunalasilla, takana lämmin sisävalo.',
+  trust: {
+    kicker: 'akendehooldus.ee',
+    heading: 'Oikeaa työtä. Paikallista palvelua.',
+    text: 'Ikkunoiden korjaus, huolto ja säätö. Pyydä tarjous ja sovitaan aika.',
+    cta: 'Pyydä tarjous',
+    phoneNote: 'tai soita',
+    image: IMG.van,
+    alt: 'Akendehooldus.ee:n työpakettiauto parkkipaikalla: tumma Volkswagen Transporter, jossa on oranssit tekstit ja puhelinnumero.',
   },
   services: {
     kicker: 'Palvelut',
@@ -414,26 +352,32 @@ const fi: SiteContent = {
     items: [
       {
         name: 'Ikkunoiden korjaus ja huolto',
+        description: 'Jos ikkuna ei sulkeudu, aukea tai jumittuu, korjaamme ja huollamme sen.',
         image: IMG.services[0],
         alt: 'Käsityöläinen säätää ikkunan saranaa ruuvimeisselillä, ulkona sininen hämärä.',
       },
       {
         name: 'Ikkunoiden säätö',
+        description:
+          'Painunut ikkuna ei enää sulkeudu tiiviisti — säädämme, kunnes se liikkuu kevyesti.',
         image: IMG.services[1],
         alt: 'Lähikuva ikkunan sulkemismekanismista ja heloista.',
       },
       {
         name: 'Tiivisteiden vaihto',
+        description: 'Kulunut tiiviste päästää vetoa ja vettä sisään. Vaihdamme sen.',
         image: IMG.services[2],
         alt: 'Vanha tiiviste vaihdetaan uuteen mustaan profiiliin, kädet ja työkalu tarkennuksessa.',
       },
       {
         name: 'Eristyslasien vaihto',
+        description: 'Huurtunut tai rikkoutunut lasi vaihdetaan — karmi jää paikalleen.',
         image: IMG.services[3],
         alt: 'Uusi lasielementti nostetaan karmiin, lasissa heijastuu sininen taivas.',
       },
       {
         name: 'Silikonointityöt',
+        description: 'Vanhat saumat päästävät vettä läpi. Uusimme ne.',
         image: IMG.services[4],
         alt: 'Silikonipistoolilla vedetään tasainen sauma ikkunakehyksen reunaan.',
       },
@@ -443,52 +387,20 @@ const fi: SiteContent = {
     kicker: 'Fenestra',
     line: 'Fenestra-ikkunoiden ainoa huoltaja',
   },
-  work: {
-    kicker: 'Työn yksityiskohdat',
-    heading: 'Tarkemmin.',
-    items: [
-      {
-        caption: 'Mekanismi',
-        image: IMG.work[0],
-        alt: 'Ikkunan kahva ja alumiinikehys hämärässä, lämmin valo sisältä.',
-      },
-      {
-        caption: 'Tiiviste',
-        image: IMG.work[1],
-        alt: 'Sadepisaroita ikkunalasilla, takana terävä lämmin valo.',
-        offset: true,
-      },
-      {
-        caption: 'Säätö',
-        image: IMG.work[2],
-        alt: 'Yksityiskohta ikkunakehyksestä ja -laudasta vastatiivistettynä.',
-      },
-      {
-        caption: 'Lasi',
-        image: IMG.work[3],
-        alt: 'Lasijulkisivu märällä terassilla, heijastuksia ja utua.',
-        offset: true,
-      },
-    ],
-  },
   cta: {
     kicker: 'Yhteystiedot',
-    heading: 'Laitetaan ikkunasi kuntoon.',
-    button: 'OTA YHTEYTTÄ',
-    note: 'Soita',
+    heading: 'Eikö ikkuna toimi niin kuin pitää?',
+    text: 'Soita tai pyydä tarjous.',
+    button: 'PYYDÄ TARJOUS',
+    note: 'tai soita',
   },
+  contactBar: { call: 'Soita', quote: 'Pyydä tarjous', label: 'Pikayhteys' },
   footer: {
     contactLabel: 'Yhteystiedot',
     menuLabel: 'Valikko',
     langLabel: 'Kieli',
-    detailsLabel: 'Yritystiedot',
-    details: [
-      { label: 'Virallinen nimi', value: '[PLACEHOLDER: virallinen nimi]' },
-      { label: 'Y-tunnus', value: '[PLACEHOLDER: Y-tunnus]' },
-      { label: 'Osoite', value: '[PLACEHOLDER: osoite]' },
-      { label: 'Sähköposti', value: '[PLACEHOLDER: sähköposti]' },
-    ],
     copyright: '© akendehooldus.ee',
+    fenestraLine: 'Fenestra-ikkunoiden ainoa huoltaja',
   },
 };
 

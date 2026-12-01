@@ -9,8 +9,8 @@ const { fenestra } = Astro.props;
 ---
 
 <section class="fenestra" id="fenestra" aria-labelledby="fenestra-line">
-  <div class="shell">
-    <h2 class="fenestra__line" id="fenestra-line" data-reveal>{fenestra.line}</h2>
-    <div class="fenestra__rule" aria-hidden="true" data-reveal></div>
+  <div class="shell fenestra__inner">
+    <p class="kicker fenestra__kicker">{fenestra.kicker}</p>
+    <h2 class="fenestra__line" id="fenestra-line">{fenestra.line}</h2>
   </div>
 </section>
