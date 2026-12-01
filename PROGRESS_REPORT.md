@@ -155,3 +155,18 @@ Mobiili kõrgus 4124 px → 4502 px (suuremad teenusepildid); ikka −34% esialg
 **Kontaktiriba:** peitub, kui hero CTA või lõpu kontaktinupp on ekraanil (IntersectionObserver, threshold 0.55); tuleb tagasi mujal.
 
 **Kontrollid:** build OK, `tsc --noEmit` puhas, ET/EN/FI 200, mobiil 390 px `scrollWidth == clientWidth`, lehe kõrgus 4948 px, reduced-motion korral kogu JS-motion väljas (hero anim `none`, clip `none`, 0 peidetud elementi).
+
+---
+
+## 10. Heleduse viimistlus (neljas pass)
+
+**Hero:** tumendus ei tule pildist (filter `none`, opacity `1`), vaid kahest overlay-kihist. Mobiilis oli vertikaalne scrim 0.55 / 0.42 / 0.78 / 0.92 — maja ja aknad jäid selle alla. Nüüd 0.42 / 0.03 / 0.14 / 0.52 / 0.85, horisontaalne 0.72 → 0.46, pluss lokaalne radial-varju bassein ainult tekstiploki taga. Mõõdetud: maja+akende ala heledus 41,6 → 56,2 (+35%), tekstiala 35,0 → 41,3. Õhtune toon ja valge/oranži teksti loetavus alles.
+
+**Teenusepildid:** filter oli `saturate(.92) contrast(1.05) brightness(.96)` + kaks tumedat gradient-overlayd (0.34/0.42 ja radial 0.42). Nüüd `saturate(1.02) contrast(1.01) brightness(1.07)` ja ainult servavinjett (0.08/0.14 + radial 0.2). Esimese stseeni heledus 52,7 → 68,0 (+29%).
+
+**Uued kaadrid (2 tk, Flux 1.1 pro):**
+- `service-02` — akende reguleerimine: käed ja kuuskantvõti hinge küljes, soe pärastlõunavalgus, roheline bokeh väljast.
+- `service-03` — tihendite vahetus: käsi surub uut musta tihendit raami soonde, pehme päevavalgus, puitpõrand.
+Mõlemad soojalt gradeeritud (`rs +0.04 / bs −0.025`), et sobida ülejäänud paletiga. Alt-tekstid uuendatud ET/EN/FI.
+
+**Muutmata:** pealkiri, sektsioonide järjestus, bussiblokk ja selle originaalfoto, cinematic-liikumine (hero triiv + parallax + klapp-avanemine), oranžid nupud, ET/EN/FI, kontaktiriba loogika.

@@ -532,11 +532,15 @@ ol {
   position: absolute;
   inset: 0;
   z-index: -1;
+  /* Light scrim overall so the house reads; one soft pool of shade under the
+     copy block where the white and orange lines actually sit. */
   background:
-    linear-gradient(180deg, rgba(12, 16, 22, 0.5) 0%, rgba(12, 16, 22, 0.06) 26%,
-      rgba(12, 16, 22, 0.22) 58%, rgba(12, 16, 22, 0.88) 94%),
-    linear-gradient(96deg, rgba(12, 16, 22, 0.9) 0%, rgba(12, 16, 22, 0.72) 26%,
-      rgba(12, 16, 22, 0.34) 48%, rgba(12, 16, 22, 0) 72%);
+    radial-gradient(90% 64% at 8% 86%, rgba(12, 16, 22, 0.6) 0%, rgba(12, 16, 22, 0.3) 46%,
+      rgba(12, 16, 22, 0) 76%),
+    linear-gradient(180deg, rgba(12, 16, 22, 0.42) 0%, rgba(12, 16, 22, 0.03) 26%,
+      rgba(12, 16, 22, 0.16) 58%, rgba(12, 16, 22, 0.8) 94%),
+    linear-gradient(96deg, rgba(12, 16, 22, 0.82) 0%, rgba(12, 16, 22, 0.58) 26%,
+      rgba(12, 16, 22, 0.22) 48%, rgba(12, 16, 22, 0) 72%);
 }
 
 .hero__inner {
@@ -811,7 +815,8 @@ ol {
   object-fit: cover;
   /* Head-room for the scroll parallax so no edge ever shows. */
   transform: scale(1.1);
-  filter: saturate(0.92) contrast(1.05) brightness(0.96);
+  /* Lift, do not grade down: hands, tools and frames must read at a glance. */
+  filter: saturate(1.02) contrast(1.01) brightness(1.07);
 }
 
 .scene__media::after {
@@ -820,8 +825,8 @@ ol {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(9, 14, 19, 0.34) 0%, rgba(9, 14, 19, 0) 46%, rgba(9, 14, 19, 0.42) 100%),
-    radial-gradient(120% 105% at 50% 42%, rgba(9, 14, 19, 0) 48%, rgba(9, 14, 19, 0.42) 100%);
+    linear-gradient(180deg, rgba(9, 14, 19, 0.08) 0%, rgba(9, 14, 19, 0) 34%, rgba(9, 14, 19, 0.14) 100%),
+    radial-gradient(125% 108% at 50% 44%, rgba(9, 14, 19, 0) 64%, rgba(9, 14, 19, 0.2) 100%);
 }
 
 .scene__body {
@@ -1248,20 +1253,18 @@ ol {
   }
 
   .hero__shade {
-    /* The glass facade glows right behind the copy on a phone, so the middle
-       band carries more scrim than on desktop. */
+    /* The house has to stay visible on a phone: the scrim only deepens where
+       the copy actually sits, not across the whole frame. */
     background: linear-gradient(
       180deg,
-      rgba(10, 13, 17, 0.55) 0%,
-      rgba(10, 13, 17, 0.06) 20%,
-      rgba(10, 13, 17, 0.42) 36%,
-      rgba(10, 13, 17, 0.78) 52%,
-      rgba(10, 13, 17, 0.92) 72%,
-      rgba(10, 13, 17, 0.96) 96%
+      rgba(10, 13, 17, 0.42) 0%,
+      rgba(10, 13, 17, 0.03) 22%,
+      rgba(10, 13, 17, 0.14) 40%,
+      rgba(10, 13, 17, 0.52) 56%,
+      rgba(10, 13, 17, 0.85) 74%,
+      rgba(10, 13, 17, 0.94) 96%
     ),
-    /* Keeps the copy crisp over the glowing glass while the right side
-       of the frame stays bright. */
-    linear-gradient(90deg, rgba(10, 13, 17, 0.72) 0%, rgba(10, 13, 17, 0.28) 62%, rgba(10, 13, 17, 0) 92%);
+    linear-gradient(90deg, rgba(10, 13, 17, 0.46) 0%, rgba(10, 13, 17, 0.14) 64%, rgba(10, 13, 17, 0) 92%);
   }
 }
 

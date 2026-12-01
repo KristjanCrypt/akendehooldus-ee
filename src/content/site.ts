@@ -155,13 +155,13 @@ const et: SiteContent = {
         description:
           'Longanud aken ei sulgu enam tihedalt — reguleerime, kuni käib kergelt ja sulgub.',
         image: IMG.services[1],
-        alt: 'Akna sulgumismehhanism ja liigendid lähivõttes.',
+        alt: 'Käed reguleerivad akna hinge kuuskantvõtmega, soe pärastlõunavalgus.',
       },
       {
         name: 'Tihendite vahetus',
         description: 'Kulunud tihend laseb tuult ja vett sisse. Vahetame selle uue vastu.',
         image: IMG.services[2],
-        alt: 'Vana tihend asendatakse uue musta profiiliga, käed ja tööriist fookuses.',
+        alt: 'Käsitööline surub uut musta tihendit aknaraami soonde, loomulik päevavalgus.',
       },
       {
         name: 'Klaaspakettide vahetus',
@@ -255,13 +255,13 @@ const en: SiteContent = {
         name: 'Window adjustment',
         description: 'A window that has dropped no longer seals — we adjust it until it moves freely.',
         image: IMG.services[1],
-        alt: 'Close-up of a window closing mechanism and its fittings.',
+        alt: 'Hands adjusting a window hinge with a hex key in warm afternoon light.',
       },
       {
         name: 'Seal replacement',
         description: 'A worn seal lets in draughts and water. We replace it.',
         image: IMG.services[2],
-        alt: 'An old seal being replaced with a new black profile, hands and tool in focus.',
+        alt: 'A craftsman pressing a new black gasket into the frame groove in daylight.',
       },
       {
         name: 'Glazing unit replacement',
@@ -356,13 +356,13 @@ const fi: SiteContent = {
         description:
           'Painunut ikkuna ei enää sulkeudu tiiviisti — säädämme, kunnes se liikkuu kevyesti.',
         image: IMG.services[1],
-        alt: 'Lähikuva ikkunan sulkemismekanismista ja heloista.',
+        alt: 'Kädet säätävät ikkunan saranaa kuusiokoloavaimella lämpimässä iltapäivänvalossa.',
       },
       {
         name: 'Tiivisteiden vaihto',
         description: 'Kulunut tiiviste päästää vetoa ja vettä sisään. Vaihdamme sen.',
         image: IMG.services[2],
-        alt: 'Vanha tiiviste vaihdetaan uuteen mustaan profiiliin, kädet ja työkalu tarkennuksessa.',
+        alt: 'Käsityöläinen painaa uutta mustaa tiivistettä ikkunakehyksen uraan päivänvalossa.',
       },
       {
         name: 'Eristyslasien vaihto',
