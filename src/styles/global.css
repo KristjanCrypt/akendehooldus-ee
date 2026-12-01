@@ -512,17 +512,19 @@ ol {
   object-position: 34% 45%;
   /* A 40 s drift instead of a video loop: no codec, no zoompan jitter, and it
      stops completely under prefers-reduced-motion. */
-  transform-origin: 54% 56%;
-  will-change: transform;
-  animation: hero-drift 40s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  transform-origin: 50% 58%;
+  backface-visibility: hidden;
+  /* Linear, so the speed is constant: an ease-in-out curve starts at zero
+     velocity and reads as "the picture froze" before it begins to move. */
+  animation: hero-drift 26s linear infinite alternate;
 }
 
 @keyframes hero-drift {
   from {
-    transform: scale(1);
+    transform: scale(1.002) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.035);
+    transform: scale(1.06) translate3d(0, -0.6%, 0);
   }
 }
 
@@ -552,7 +554,8 @@ ol {
 
 .hero__title {
   font-size: clamp(2.45rem, 8.4vw, 7.2rem);
-  line-height: 0.94;
+  /* 0.98 keeps the Ö diacritics clear of the line above. */
+  line-height: 0.98;
   letter-spacing: -0.038em;
   max-width: 15ch;
   text-transform: uppercase;
