@@ -209,3 +209,17 @@ Mõlemad soojalt gradeeritud (`rs +0.04 / bs −0.025`), et sobida ülejäänud 
 - ET/EN/FI vormid, 360/390/412 px ilma horisontaalse kerimiseta, mobiili kontaktiriba peitub vormi juures.
 
 **Seis:** e-post on **koodina täielikult ühendatud ja testitud**, kuid päris postkasti saatmiseks on vaja `.env`-i SMTP andmeid (`.env.example` olemas, `.env` on gitignore'is). Avalik demo vastab seetõttu ausalt `not_configured` + telefoninumber.
+
+---
+
+## 13. Vorm modaali (seitsmes pass)
+
+**Avamine:** kõik „Küsi pakkumist“ nupud (hero, tööbuss, kontaktisektsioon, mobiili riba) avavad nüüd sama `<dialog>`-i (`QuoteDialog.astro`). Varasem ankrukäitumine ja `tel:`-lingid nendel nuppudel on kadunud; „Helista“ nupud avavad endiselt numbri. Vorm ei avane lehe laadimisel.
+
+**Modaal:** natiivne `<dialog>` + `showModal()` — taust on inertne, fookus lukustatud, Escape sulgeb. Desktopil 46 rem lai, max 88vh, sisu kerib dialoogi sees. Mobiilis täisekraan (`100dvh`), kleepuv pealkirjariba, safe-area padding, `interactive-widget=resizes-content` klaviatuuri jaoks. Taustaklõps ei sulge.
+
+**Sulgemine:** × või Escape; kerimisasend taastatakse, fookus läheb tagasi avajale nupule. Sisestatud tekst ja valitud fotod säilivad sessiooni jooksul (ei mingit localStorage'i); pärast edukat saatmist tühjendatakse vorm sulgemisel. Avamisel fookus sulgemisnupul, mitte väljal — mobiilis ei tõuse klaviatuur ise.
+
+**Kontaktisektsioon:** pikk vorm on eemaldatud koos reserveeritud ruumiga. Alles pealkiri, lühitekst, oranž „Küsi pakkumist“ nupp ja klikatav telefon. Sektsiooni kõrgus mobiilis ~408 px.
+
+**Kontrollid:** avamine kõigist neljast nupust; sulgemine X-iga ja Escape'iga; fookuse tagastus; kerimisasendi taastus (1600 → 1600); teksti ja foto säilimine taasavamisel; taustaklõps ei sulge; taustfookus blokeeritud; taust ei keri (scrollY muutumatu); mobiilis riba peidetud ja `html` overflow hidden; 360/390/412 px ilma horisontaalse kerimiseta; klaviatuuri kõrgusel (520 px) kleepuv pealkiri + saatmisnupp nähtavad; ET/EN/FI pealkirjad; valideerimine ja saatmine modaali sees töötavad (õnnestumine lokaalse SMTP-testserveriga, seadistamata server annab ausa veateate); pärast saatmist sulgemine tühjendab vormi.

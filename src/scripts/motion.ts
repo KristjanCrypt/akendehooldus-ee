@@ -104,6 +104,7 @@ function initMenu(): void {
 /* --------------------------------------------------------------- anchors */
 function initAnchors(): void {
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+    if (link.hasAttribute('data-quote-open')) return;
     link.addEventListener('click', (event) => {
       const hash = link.getAttribute('href');
       if (!hash || hash.length < 2) return;
@@ -198,6 +199,13 @@ function initSceneMotion(): void {
       },
     );
   });
+}
+
+function initDialogScrollLock(): void {
+  // The quote dialog locks the page; Lenis has to stop as well, otherwise it
+  // keeps pulling the background under the modal.
+  document.addEventListener('quote:open', () => lenis?.stop());
+  document.addEventListener('quote:close', () => lenis?.start());
 }
 
 function initContactBar(): void {
@@ -308,6 +316,7 @@ function enhance(): void {
 }
 
 initMenu();
+initDialogScrollLock();
 
 if (reduceMotion.matches) {
   root.dataset.motion = 'off';

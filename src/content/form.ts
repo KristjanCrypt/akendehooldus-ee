@@ -1,6 +1,9 @@
 import type { Locale } from './site';
 
 export interface FormContent {
+  title: string;
+  close: string;
+  noscript: string;
   eyebrow: string;
   intro: string;
   requiredNote: string;
@@ -43,6 +46,9 @@ export interface FormContent {
 }
 
 const et: FormContent = {
+  title: 'Küsi pakkumist',
+  close: 'Sulge',
+  noscript: 'Vorm vajab JavaScripti. Helista meile: +372 5633 4505.',
   eyebrow: 'Pakkumispäring',
   intro: 'Kirjuta, mis aknaga on tegu — vastame esimesel võimalusel.',
   requiredNote: 'Tärniga väljad on kohustuslikud.',
@@ -89,6 +95,9 @@ const et: FormContent = {
 };
 
 const en: FormContent = {
+  title: 'Request a quote',
+  close: 'Close',
+  noscript: 'The form needs JavaScript. Call us: +372 5633 4505.',
   eyebrow: 'Quote request',
   intro: 'Tell us about the window — we reply as soon as we can.',
   requiredNote: 'Fields marked with an asterisk are required.',
@@ -135,6 +144,9 @@ const en: FormContent = {
 };
 
 const fi: FormContent = {
+  title: 'Pyydä tarjous',
+  close: 'Sulje',
+  noscript: 'Lomake vaatii JavaScriptin. Soita meille: +372 5633 4505.',
   eyebrow: 'Tarjouspyyntö',
   intro: 'Kerro ikkunasta — vastaamme mahdollisimman pian.',
   requiredNote: 'Tähdellä merkityt kentät ovat pakollisia.',

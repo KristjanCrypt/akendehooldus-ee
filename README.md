@@ -103,8 +103,19 @@ lands under the fixed nav.
 
 ## Quote form
 
-Every “Küsi pakkumist” action (hero, van section, mobile bar) points at
-`#quote`, the form inside the contact section.
+Every “Küsi pakkumist” action (hero, van section, contact section, mobile bar)
+opens the same `<dialog>` (`QuoteDialog.astro`) — the form is not on the page
+until then. It is a native modal dialog, so the background is inert, focus is
+trapped, Escape closes and the page scroll is locked while it is open.
+
+- Opening never focuses a field (on phones that would raise the keyboard);
+  focus lands on the close button.
+- Closing with × or Escape restores the scroll position and returns focus to
+  the button that opened it. Typed text and picked photos survive close/reopen
+  within the session — nothing is written to storage. After a successful send
+  the form is cleared on close.
+- Clicking the backdrop does not close it.
+- Mobile: full-screen, safe-area aware, sticky title bar.
 
 - Fields: name, email, phone (required), location (optional), message
   (required, 800 chars, live counter), up to three photos.

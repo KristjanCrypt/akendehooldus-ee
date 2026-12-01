@@ -15,13 +15,15 @@ function initQuoteForm(form: HTMLFormElement): void {
   const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
   const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
   const status = form.querySelector<HTMLElement>('[data-status]');
-  const done = document.querySelector<HTMLElement>('[data-done]');
-  const again = document.querySelector<HTMLButtonElement>('[data-again]');
+  const done = form.parentElement?.querySelector<HTMLElement>('[data-done]');
+  const again = form.parentElement?.querySelector<HTMLButtonElement>('[data-again]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-quote-dialog]');
 
   if (!fileInput || !fileList || !submit || !status || !done || !message) return;
 
   const picked: File[] = [];
   let busy = false;
+  let sent = false;
 
   /* ---------------------------------------------------------- helpers */
 
@@ -90,11 +92,25 @@ function initQuoteForm(form: HTMLFormElement): void {
     fileList.hidden = picked.length === 0;
   };
 
-  /* ----------------------------------------------------------- events */
-
   const updateCount = (): void => {
     if (counter) counter.textContent = `${message.value.length} / ${MAX_MESSAGE}`;
   };
+
+  const resetAll = (): void => {
+    form.reset();
+    picked.length = 0;
+    renderFiles();
+    updateCount();
+    clearErrors();
+    say('');
+    done.hidden = true;
+    form.hidden = false;
+    const body = dialog?.querySelector<HTMLElement>('.qdialog__body');
+    if (body) body.scrollTop = 0;
+  };
+
+  /* ----------------------------------------------------------- events */
+
   message.addEventListener('input', updateCount);
   updateCount();
 
@@ -225,9 +241,10 @@ function initQuoteForm(form: HTMLFormElement): void {
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         if (response.ok && data.ok === true) {
+          sent = true;
           form.hidden = true;
           done.hidden = false;
-          done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          done.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           return;
         }
         if (response.status === 429) {
@@ -250,16 +267,57 @@ function initQuoteForm(form: HTMLFormElement): void {
   });
 
   again?.addEventListener('click', () => {
-    form.reset();
-    picked.length = 0;
-    renderFiles();
-    updateCount();
-    clearErrors();
-    say('');
-    done.hidden = true;
-    form.hidden = false;
-    form.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    resetAll();
+    setBusy(false);
     fieldOf('name')?.focus({ preventScroll: true });
+  });
+
+  /* ----------------------------------------------------------- dialog */
+
+  if (!dialog) return;
+
+  let opener: HTMLElement | null = null;
+  let savedScroll = 0;
+
+  const closeDialog = (): void => {
+    if (!dialog.open) return;
+    dialog.close();
+    document.documentElement.classList.remove('is-quote-open');
+    document.dispatchEvent(new CustomEvent('quote:close'));
+    window.scrollTo(0, savedScroll);
+    opener?.focus({ preventScroll: true });
+    if (sent) {
+      resetAll();
+      sent = false;
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-quote-open]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      opener = trigger;
+      savedScroll = window.scrollY;
+      document.documentElement.classList.add('is-quote-open');
+      document.dispatchEvent(new CustomEvent('quote:open'));
+      if (!dialog.open) dialog.showModal();
+      // Focus the close button, not a field: on phones that would raise the
+      // keyboard the moment the dialog appears.
+      dialog.querySelector<HTMLElement>('[data-quote-close]')?.focus({ preventScroll: true });
+    });
+  });
+
+  dialog.querySelector('[data-quote-close]')?.addEventListener('click', closeDialog);
+
+  // Esc is handled by the platform; intercept so we can restore the page.
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeDialog();
+  });
+
+  // Clicking the backdrop must not close the dialog (native dialog already
+  // ignores it; this guards against future pointer styles).
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) event.stopPropagation();
   });
 }
 

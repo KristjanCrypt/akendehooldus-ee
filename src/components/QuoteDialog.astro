@@ -1,0 +1,27 @@
+---
+import QuoteForm from './QuoteForm.astro';
+import { formContent } from '../content/form';
+import type { Locale } from '../content/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const f = formContent[locale];
+---
+
+<dialog class="qdialog" id="quote" data-quote-dialog aria-labelledby="quote-dialog-title">
+  <div class="qdialog__panel" tabindex="-1">
+    <header class="qdialog__bar">
+      <h2 class="qdialog__title" id="quote-dialog-title">{f.title}</h2>
+      <button class="qdialog__close" type="button" data-quote-close autofocus aria-label={f.close}>
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="qdialog__body">
+      <QuoteForm locale={locale} />
+    </div>
+  </div>
+</dialog>

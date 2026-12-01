@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Menu from '../components/Menu.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
+import QuoteDialog from '../components/QuoteDialog.astro';
 import { content, SITE_URL, type Locale } from '../content/site';
 
 interface Props {
@@ -25,7 +26,7 @@ const ogImage = new URL('/media/og-image.jpg', SITE_URL).href;
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -83,6 +84,7 @@ const ogImage = new URL('/media/og-image.jpg', SITE_URL).href;
 
     <Footer locale={locale} />
     {!minimal && <ContactBar bar={c.contactBar} />}
+    {!minimal && <QuoteDialog locale={locale} />}
 
     <script>
       import '../scripts/motion.ts';
