@@ -117,3 +117,17 @@ Teenuse kirjeldused on neutraalsed „probleem → lahendus“ laused, mis ei v�
 2. Soovi korral päris hero-video (5–10 s, blue hour)
 3. Päris telefonis testimine
 4. Kliendile näitamine
+
+---
+
+## 8. Cinematic pass (hiljem)
+
+- **Filmitera** üle terve lehe (`body::after`, SVG-noise, 5%). Staatiline kiht, ei vaja repaint'i.
+- **Fenestra sektsioon** on nüüd tume cinematic bänd: vihm klaasil (Flux), gradient-scrim, kiri tumedal vasakul, bokeh paremal. Sisu sama.
+- **Teenusepildid** suuremad (3:2, kuni 210 px), ühtne filmilik värvitoon + vinjett, hover toob värvi tagasi; read vahelduvad vasak/parem, tekst jääb samale joonele.
+- **Tööbussi foto** on kärbitud tihedamalt ja värvitud jahedamaks (kontrast, saturatsioon, vignette) — auto, logo, number ja numbrimärk puutumata.
+- **Hele ala** ei ole enam lame täidis, vaid kerge gradient (ülemine heledam → alumine soojem).
+- **Jalus** eraldi tooniga (`#0f1822`), et kontakt ja jalus ei sulaks ühte plokki.
+- Hero: eemaldatud video (zoompan-värin), asemel lineaarne CSS-triiv 26 s (konstantne kiirus, ei hangus).
+
+Mobiili kõrgus 4124 px → 4502 px (suuremad teenusepildid); ikka −34% esialgsest 6861 px-st.
