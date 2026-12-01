@@ -16,26 +16,26 @@ const index = (i: number): string => String(i + 1).padStart(2, '0');
       <h2 class="services__heading" id="services-heading">{services.heading}</h2>
     </header>
 
-    <ol class="services__list">
+    <ol class="scenes">
       {
         services.items.map((item, i) => (
-          <li class="service">
-            <div class="service__row">
-              <span class="service__index" aria-hidden="true">{index(i)}</span>
-              <div class="service__text">
-                <h3 class="service__name">{item.name}</h3>
-                <p class="service__desc">{item.description}</p>
-              </div>
-              <figure class="service__media" data-reveal>
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
+          <li class={`scene ${i % 2 === 0 ? 'scene--left' : 'scene--right'}`} data-scene>
+            <figure class="scene__media" data-scene-media>
+              <img
+                src={item.image}
+                alt={item.alt}
+                width="1200"
+                height="686"
+                loading="lazy"
+                decoding="async"
+                data-scene-img
+                data-parallax-img
+              />
+            </figure>
+            <div class="scene__body" data-reveal>
+              <p class="scene__index" aria-hidden="true">{index(i)}</p>
+              <h3 class="scene__name">{item.name}</h3>
+              <p class="scene__desc">{item.description}</p>
             </div>
           </li>
         ))

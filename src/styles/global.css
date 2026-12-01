@@ -27,12 +27,12 @@
 
 /* --------------------------------------------------------------- tokens */
 :root {
-  --ink: #16202b;
-  --ink-raise: #151b22;
-  --ink-soft: #1d252e;
-  --paper: #f2ece2;
-  --paper-dim: rgba(242, 236, 226, 0.74);
-  --paper-faint: rgba(242, 236, 226, 0.4);
+  --ink: #0d151d;
+  --ink-raise: #101a23;
+  --ink-soft: #16212b;
+  --paper: #f4ecdf;
+  --paper-dim: rgba(244, 236, 223, 0.76);
+  --paper-faint: rgba(244, 236, 223, 0.42);
   --accent: #e4571b;
   --accent-warm: #f47a41;
   --sand: #f1e8db;
@@ -516,15 +516,15 @@ ol {
   backface-visibility: hidden;
   /* Linear, so the speed is constant: an ease-in-out curve starts at zero
      velocity and reads as "the picture froze" before it begins to move. */
-  animation: hero-drift 26s linear infinite alternate;
+  animation: hero-drift 30s linear infinite alternate;
 }
 
 @keyframes hero-drift {
   from {
-    transform: scale(1.002) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.06) translate3d(0, -0.6%, 0);
+    transform: scale(1.12) translate3d(-1.2%, -1%, 0);
   }
 }
 
@@ -647,10 +647,32 @@ ol {
 /* ----------------------------------------------------------------- trust */
 .trust {
   position: relative;
-  padding-block: clamp(2.2rem, 5vw, 4.5rem);
-  /* A gentle falloff instead of a flat fill: light reads as graded, not painted. */
-  background: linear-gradient(180deg, #f6efe4 0%, #f0e6d8 100%);
+  isolation: isolate;
+  padding-block: clamp(2.6rem, 6vw, 5rem);
+  /* The one light hold on the page: a warm breathing space between two
+     dark acts, feathered into both of them. */
+  background: #f5eddf;
   color: var(--on-light);
+}
+
+.trust::before,
+.trust::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: clamp(1.5rem, 3.2vw, 2.6rem);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.trust::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(9, 14, 19, 0.34), rgba(9, 14, 19, 0));
+}
+
+.trust::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(9, 14, 19, 0.32), rgba(9, 14, 19, 0));
 }
 
 .trust__grid {
@@ -670,10 +692,13 @@ ol {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 52% 62%;
+  object-position: 50% 50%;
 }
 
-.trust .kicker,
+.trust .kicker {
+  color: rgba(22, 32, 43, 0.58);
+}
+
 .services .kicker,
 .fenestra .kicker {
   color: rgba(243, 239, 232, 0.62);
@@ -725,112 +750,107 @@ ol {
 }
 
 /* ------------------------------------------------------------- services */
+/* Each service is a staged scene, not a table row: a large still on one side,
+   a short line of copy on the other, alternating proportions. */
 .services {
-  background: linear-gradient(180deg, #f3ede4 0%, #ece5da 100%);
-  color: var(--on-light);
-  padding-block: clamp(2.4rem, 4.5vw, 3.6rem);
+  position: relative;
+  background:
+    radial-gradient(80% 55% at 76% 0%, rgba(228, 87, 27, 0.1), rgba(228, 87, 27, 0) 62%),
+    linear-gradient(180deg, #0c141c 0%, #0a1119 100%);
+  color: var(--paper);
+  padding-block: clamp(3rem, 7vw, 5.6rem) clamp(2.4rem, 5vw, 4.4rem);
+}
+
+.services .kicker {
+  color: rgba(244, 236, 223, 0.62);
 }
 
 .services__head {
   display: grid;
   gap: 0.9rem;
-  margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+  margin-bottom: clamp(1.4rem, 3.6vw, 2.6rem);
 }
 
 .services__heading {
-  max-width: 22ch;
-  font-size: clamp(1.7rem, 4vw, 3.1rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  max-width: 24ch;
+  font-size: clamp(1.85rem, 4.4vw, 3.4rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.services__list {
-  border-bottom: 1px solid var(--on-light-line);
+.scenes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.service {
-  border-top: 1px solid var(--on-light-line);
-}
-
-.service__row {
+.scene {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  grid-template-areas:
-    'index text'
-    'media media';
-  gap: 0.75rem 0.85rem;
-  padding-block: 1.1rem;
-  text-decoration: none;
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+  padding-block: clamp(1.5rem, 3.6vw, 2.6rem);
+  border-top: 1px solid var(--line);
 }
 
-.service__index {
-  grid-area: index;
-  padding-top: 0.35rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  color: var(--accent-deep);
-  font-variant-numeric: tabular-nums;
+.scene:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-.service__text {
-  grid-area: text;
-}
-
-.service__name {
-  font-size: clamp(1.22rem, 4.6vw, 1.65rem);
-  line-height: 1.14;
-  letter-spacing: -0.02em;
-  font-weight: 500;
-  color: var(--on-light);
-  transition: color 0.35s var(--ease);
-}
-
-.service__desc {
-  margin-top: 0.35rem;
-  max-width: 46ch;
-  font-size: clamp(0.85rem, 0.82rem + 0.2vw, 0.95rem);
-  line-height: 1.45;
-  color: var(--on-light-dim);
-}
-
-.service__media {
-  grid-area: media;
+.scene__media {
   position: relative;
+  margin: 0;
   overflow: hidden;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  max-height: 210px;
-  background: #e6ddd0;
+  aspect-ratio: 16 / 10;
+  background: #101a23;
 }
 
-.service__media img {
+.scene__media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.9) contrast(1.06) brightness(0.97);
-  transition: transform 0.9s var(--ease), filter 0.9s var(--ease);
+  /* Head-room for the scroll parallax so no edge ever shows. */
+  transform: scale(1.1);
+  filter: saturate(0.92) contrast(1.05) brightness(0.96);
 }
 
-/* Filmic vignette so the thumbnails read as stills, not stock photos. */
-.service__media::after {
+.scene__media::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(12, 18, 24, 0.28) 0%, rgba(12, 18, 24, 0) 42%, rgba(12, 18, 24, 0.34) 100%),
-    radial-gradient(120% 100% at 50% 40%, rgba(12, 18, 24, 0) 42%, rgba(12, 18, 24, 0.34) 100%);
+    linear-gradient(180deg, rgba(9, 14, 19, 0.34) 0%, rgba(9, 14, 19, 0) 46%, rgba(9, 14, 19, 0.42) 100%),
+    radial-gradient(120% 105% at 50% 42%, rgba(9, 14, 19, 0) 48%, rgba(9, 14, 19, 0.42) 100%);
 }
 
-.service__row:hover .service__media img {
-  transform: scale(1.04);
-  filter: saturate(1) contrast(1.04) brightness(1.03);
+.scene__body {
+  align-self: center;
 }
 
-.service__row:hover .service__name {
-  color: var(--accent-deep);
+.scene__index {
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--accent-warm);
 }
 
+.scene__name {
+  margin: 0;
+  font-size: clamp(1.6rem, 4.4vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.scene__desc {
+  margin: 0.7rem 0 0;
+  max-width: 34ch;
+  font-size: clamp(0.94rem, 0.9rem + 0.2vw, 1.02rem);
+  line-height: 1.55;
+  color: var(--paper-dim);
+}
 /* ------------------------------------------------------------- fenestra */
 .fenestra {
   position: relative;
@@ -892,9 +912,13 @@ ol {
 .cta {
   position: relative;
   overflow: hidden;
-  background: var(--ink);
+  /* Bookends: the closing frame reopens the same house the page started on. */
+  background:
+    linear-gradient(88deg, rgba(9, 14, 19, 0.97) 0%, rgba(9, 14, 19, 0.92) 38%, rgba(9, 14, 19, 0.62) 72%, rgba(9, 14, 19, 0.5) 100%),
+    url('/media/hero-poster.jpg') center 62% / cover no-repeat,
+    var(--ink);
   color: var(--paper);
-  padding-block: clamp(3rem, 7vw, 5.5rem);
+  padding-block: clamp(3.6rem, 8vw, 6.5rem);
 }
 
 .cta::before {
@@ -931,6 +955,20 @@ ol {
   align-items: center;
   gap: 1rem 1.2rem;
   margin-top: clamp(1.5rem, 3.4vw, 2.2rem);
+}
+
+@media (max-width: 560px) {
+  /* On a phone the button takes the line and the number sits under it. */
+  .cta__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .cta__actions .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 .btn--large {
@@ -1036,6 +1074,19 @@ ol {
   display: none;
 }
 
+/* The bar steps aside when the same actions are already on screen. */
+.contactbar {
+  transition:
+    transform 0.42s var(--ease),
+    opacity 0.32s var(--ease);
+}
+
+.contactbar.is-hidden {
+  transform: translateY(115%);
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ---------------------------------------------------------- breakpoints */
 @media (min-width: 640px) {
   .hero__actions {
@@ -1049,12 +1100,18 @@ ol {
 
 @media (min-width: 768px) {
   .trust__grid {
-    grid-template-columns: 1.1fr 1fr;
-    gap: clamp(2rem, 4vw, 3.6rem);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.6rem, 4vw, 3.6rem);
+    align-items: center;
   }
 
   .trust__media {
-    aspect-ratio: 4 / 3;
+    grid-column: 1 / span 7;
+    aspect-ratio: 3 / 2;
+  }
+
+  .trust__body {
+    grid-column: 9 / span 4;
   }
 
   .services__head {
@@ -1062,31 +1119,42 @@ ol {
     align-items: end;
   }
 
-  .service__row {
-    /* Symmetric outer columns keep the copy at exactly the same x on every
-       row while the stills alternate sides. */
-    --media-col: clamp(160px, 17vw, 230px);
-    grid-template-columns: var(--media-col) minmax(0, 1fr) var(--media-col);
-    grid-template-areas: 'index text media';
+  /* Staged scenes: one large still per service, alternating side and
+     proportion with the copy set against it. */
+  .scene {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.4rem, 3vw, 3.2rem);
     align-items: center;
-    gap: clamp(1rem, 2.2vw, 1.8rem);
-    padding-block: clamp(0.85rem, 1.5vw, 1.1rem);
+    padding-block: clamp(2rem, 4vw, 3.2rem);
   }
 
-  .service__index {
-    padding-top: 0.2rem;
-    align-self: center;
-  }
-
-  /* Alternating sides: five identical rows read as a spreadsheet, a zigzag
-     reads as a film edit. */
-  .service:nth-child(even) .service__row {
-    grid-template-areas: 'media text index';
-  }
-
-  .service__media {
+  .scene--left .scene__media {
+    grid-column: 1 / span 7;
+    grid-row: 1;
     aspect-ratio: 4 / 3;
-    max-height: none;
+    max-height: clamp(360px, 46vw, 520px);
+  }
+
+  .scene--left .scene__body {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+  }
+
+  .scene--right .scene__media {
+    grid-column: 6 / span 7;
+    grid-row: 1;
+    aspect-ratio: 16 / 10;
+    max-height: clamp(330px, 42vw, 470px);
+  }
+
+  .scene--right .scene__body {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    padding-block: clamp(0.5rem, 2vw, 1.6rem);
+  }
+
+  .scene__name {
+    font-size: clamp(1.7rem, 2.6vw, 2.5rem);
   }
 
   .fenestra__inner {

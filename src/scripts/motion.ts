@@ -166,6 +166,57 @@ function initReveals(): void {
   });
 }
 
+function initSceneMotion(): void {
+  // Stills drift against the page: the frame stays put, the photograph moves.
+  gsap.utils.toArray<HTMLElement>('[data-parallax-img]').forEach((image) => {
+    const frame = image.closest('figure, .scene__media') ?? image;
+    gsap.fromTo(
+      image,
+      { yPercent: -5, scale: 1.12 },
+      {
+        yPercent: 5,
+        scale: 1.12,
+        ease: 'none',
+        scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+      },
+    );
+  });
+
+  // The still opens like a shutter as it enters, once, and never re-closes.
+  gsap.utils.toArray<HTMLElement>('.scene__media').forEach((frame) => {
+    gsap.fromTo(
+      frame,
+      { clipPath: 'inset(0% 0% 100% 0%)' },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1.05,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: frame, start: 'top 92%', once: true },
+      },
+    );
+  });
+}
+
+function initContactBar(): void {
+  const bar = document.querySelector<HTMLElement>('.contactbar');
+  const watchers = gsap.utils.toArray<HTMLElement>('[data-bar-watch]');
+  if (!bar || !watchers.length) return;
+
+  const visible = new Set<Element>();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      bar.classList.toggle('is-hidden', visible.size > 0);
+    },
+    { threshold: 0.55 },
+  );
+
+  watchers.forEach((watcher) => observer.observe(watcher));
+}
+
 function initParallax(): void {
   gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((element) => {
     const scroller = element.closest('section') ?? element;
@@ -206,7 +257,9 @@ function enhance(): void {
   initLenis();
   initHeroIntro();
   initReveals();
+  initSceneMotion();
   initParallax();
+  initContactBar();
   initNavState();
   initAnchors();
 
@@ -224,9 +277,10 @@ function enhance(): void {
     introTimeline = null;
 
     gsap.set('[data-reveal], [data-hero-item]', { clearProps: 'all' });
-    document.querySelectorAll<HTMLElement>('[data-parallax], [data-progress]').forEach((element) =>
-      element.removeAttribute('style'),
-    );
+    document.querySelectorAll<HTMLElement>(
+      '[data-parallax], [data-progress], .scene__media, [data-parallax-img]',
+    ).forEach((element) => element.removeAttribute('style'));
+    document.querySelector('.contactbar')?.classList.remove('is-hidden');
 
     if (lenisTicker) gsap.ticker.remove(lenisTicker);
     lenisTicker = null;
@@ -242,6 +296,7 @@ if (reduceMotion.matches) {
   root.dataset.motion = 'off';
   initAnchors();
   initNavState();
+  initContactBar();
 } else {
   enhance();
 }

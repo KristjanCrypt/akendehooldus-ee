@@ -15,7 +15,7 @@ const { cta } = Astro.props;
     <p class="cta__text">{cta.text}</p>
 
     <div class="cta__actions">
-      <a class="btn btn--primary btn--large" href={PHONE.href}>
+      <a class="btn btn--primary btn--large" href={PHONE.href} data-bar-watch>
         {cta.button}
         <span class="btn__arrow" aria-hidden="true">→</span>
       </a>

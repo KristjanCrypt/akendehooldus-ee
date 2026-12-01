@@ -34,7 +34,7 @@ const { hero } = Astro.props;
       <h1 class="hero__title" data-hero-item>{hero.headline} {hero.headlineAccent && <em class="hero__title-accent">{hero.headlineAccent}</em>}</h1>
       <p class="hero__support" data-hero-item>{hero.support}</p>
 
-      <div class="hero__actions" data-hero-item>
+      <div class="hero__actions" data-hero-item data-bar-watch>
         <a class="btn btn--primary" href="#contact">
           {hero.primaryCta}
           <span class="btn__arrow" aria-hidden="true">→</span>

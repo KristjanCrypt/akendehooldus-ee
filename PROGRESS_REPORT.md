@@ -131,3 +131,27 @@ Teenuse kirjeldused on neutraalsed „probleem → lahendus“ laused, mis ei v�
 - Hero: eemaldatud video (zoompan-värin), asemel lineaarne CSS-triiv 26 s (konstantne kiirus, ei hangus).
 
 Mobiili kõrgus 4124 px → 4502 px (suuremad teenusepildid); ikka −34% esialgsest 6861 px-st.
+
+---
+
+## 9. Cinematic rebuild (kolmas pass)
+
+**Hero:** brändinguta blue-hour kaader, lineaarne 30 s triiv `scale(1.02 → 1.12)` + 1–2% pan. Tekst staatiline, üks intro-liigutus, ei mingeid korduvaid tekstianimatsioone.
+
+**Teenused:** kaardiloend asendatud stseenidega. Iga teenus = suur pilt + lühike tekst, vahelduv pool ja kuvasuhe (4:3 / 16:10), kõrgus piiratud (≤520 px), vinjett ja filmilik grade. Mobiilis kompaktne 16:10 kaader + tekst all. Iga teenus esineb endiselt ühe korra.
+
+**Valgus:** põhi `#0d151d` (sügav sinakashall), soe tekst `#f4ecdf`, oranž `#e4571b`. Hele ala on nüüd ainult usaldussektsioon (buss) — hingamisruum kahe tumeda vaatuse vahel, mõlemast servast pehmelt tumedasse sulanduv.
+
+**Tööbuss:** tihedam kärbe (bänner väljas, kaubik raamis), jahedam grade. Auto, logo, number ja numbrimärk puutumata, hero'sse ei pandud.
+
+**Liikumine:**
+- piltide sügavusliikumine kerimisel (`yPercent -5 → 5`, scrub 0.6)
+- stseenide avanemine klapp-efektiga (`clip-path`, üks kord)
+- sektsiooni tekstide rahulik ilmumine (once)
+- hero triiv (CSS, komposiitkiht)
+- pehmed taustatonaalsed üleminekud (trust servad)
+- lukustamist ei ole; kiirel kerimisel kontrollitud, et ükski element ei jää peidetuks (0 peidetud, 0 sulgemata klappi)
+
+**Kontaktiriba:** peitub, kui hero CTA või lõpu kontaktinupp on ekraanil (IntersectionObserver, threshold 0.55); tuleb tagasi mujal.
+
+**Kontrollid:** build OK, `tsc --noEmit` puhas, ET/EN/FI 200, mobiil 390 px `scrollWidth == clientWidth`, lehe kõrgus 4948 px, reduced-motion korral kogu JS-motion väljas (hero anim `none`, clip `none`, 0 peidetud elementi).
