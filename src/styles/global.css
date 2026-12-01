@@ -664,7 +664,7 @@ ol {
   content: '';
   position: absolute;
   inset-inline: 0;
-  height: clamp(1.5rem, 3.2vw, 2.6rem);
+  height: clamp(0.9rem, 1.8vw, 1.4rem);
   pointer-events: none;
   z-index: 1;
 }
@@ -680,6 +680,8 @@ ol {
 }
 
 .trust__grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   gap: clamp(1.4rem, 3.5vw, 3.2rem);
   align-items: center;
@@ -1225,9 +1227,73 @@ ol {
     line-height: 1;
   }
 
-  /* Keep the bar from covering the last rows of the footer. */
+  /* The footer carries the clearance itself so the last links clear the bar
+     (and the safe-area) without a strip of a different tone underneath. */
   body {
-    padding-bottom: 4.4rem;
+    padding-bottom: 0;
+  }
+
+  /* ── Footer on a phone: brand, number, two columns, one line of legal ── */
+  .footer {
+    padding-block: 1.7rem calc(4.9rem + env(safe-area-inset-bottom));
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'brand brand'
+      'phone phone'
+      'menu lang';
+    gap: 0.95rem 1.2rem;
+    align-items: start;
+  }
+
+  .footer__col--brand { grid-area: brand; }
+  .footer__col--phone { grid-area: phone; }
+  .footer__col--menu { grid-area: menu; }
+  .footer__col--lang { grid-area: lang; }
+
+  .footer__line {
+    margin-top: 0.3rem;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .footer__label {
+    margin-bottom: 0.35rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+  }
+
+  .footer__phone {
+    display: inline-block;
+    padding-block: 0.15rem;
+    font-size: 1.12rem;
+  }
+
+  .footer__links {
+    gap: 0;
+    font-size: 0.9rem;
+  }
+
+  /* Comfortable touch rows without spending vertical space. */
+  .footer__links a {
+    display: inline-block;
+    padding-block: 0.32rem;
+  }
+
+  .footer__links--lang {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
+
+  .footer__bottom {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    gap: 0.25rem;
   }
 
   /* …and from covering the hero's phone + scroll hint. */

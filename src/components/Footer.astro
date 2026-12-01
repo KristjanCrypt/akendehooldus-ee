@@ -13,26 +13,26 @@ const home = locale === 'et' ? '/' : `/${locale}/`;
 <footer class="footer" id="footer">
   <div class="shell">
     <div class="footer__grid">
-      <div>
+      <div class="footer__col footer__col--brand">
         <a class="footer__brand" href={home}>akendehooldus<span>.ee</span></a>
         <p class="footer__line">{c.menu.note}</p>
       </div>
 
-      <div>
+      <div class="footer__col footer__col--phone">
         <p class="footer__label">{c.footer.contactLabel}</p>
         <a class="footer__phone" href={PHONE.href}>{PHONE.display}</a>
       </div>
 
-      <div>
+      <div class="footer__col footer__col--menu">
         <p class="footer__label">{c.footer.menuLabel}</p>
         <nav class="footer__links" aria-label={c.footer.menuLabel}>
           {c.nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
         </nav>
       </div>
 
-      <div>
+      <div class="footer__col footer__col--lang">
         <p class="footer__label">{c.footer.langLabel}</p>
-        <nav class="footer__links" aria-label={c.footer.langLabel}>
+        <nav class="footer__links footer__links--lang" aria-label={c.footer.langLabel}>
           {
             LOCALES.map((item) => (
               <a href={item.href} aria-current={item.code === locale ? 'page' : undefined}>

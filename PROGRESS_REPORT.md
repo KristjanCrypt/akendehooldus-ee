@@ -170,3 +170,13 @@ Mobiili kõrgus 4124 px → 4502 px (suuremad teenusepildid); ikka −34% esialg
 Mõlemad soojalt gradeeritud (`rs +0.04 / bs −0.025`), et sobida ülejäänud paletiga. Alt-tekstid uuendatud ET/EN/FI.
 
 **Muutmata:** pealkiri, sektsioonide järjestus, bussiblokk ja selle originaalfoto, cinematic-liikumine (hero triiv + parallax + klapp-avanemine), oranžid nupud, ET/EN/FI, kontaktiriba loogika.
+
+---
+
+## 11. Bussifoto loomulik valgus + kompaktne mobiilijalus (viies pass)
+
+**Bussifoto:** tumenemine oli faili sisse gradeeritud (`eq contrast 1.08`, `saturation 0.9`, `colorbalance` sinine, vignette) — faili keskmine heledus oli **28/255**. Võtsin uuesti kasutusele originaali (1280×721, keskmine 114) ja tegin ainult neutraalse 3:2 kärbe + kerge teravustamise, ilma värvi-, kontrasti- või heleduskorrektsioonita. Uus fail: 1280×854, keskmine **86** (loomulik päevavalgus, mitte ülevalgustatud). CSS-is ei ole fotol filtrit, opacity't ega blend-mode'i; trust-sektsiooni servafadede kõrgus vähendati 2,6 rem → 1,4 rem ja sisu tõsteti nende kohale (`z-index: 2`), et need ei tumendaks foto servi.
+
+**Mobiilijalus:** ümber ehitatud kaheks veeruks. Järjekord: bränd + lühikirjeldus → klikatav number → menüü ja keel kõrvuti → autoriõigus + Fenestra rida. ET/EN/FI ühel real (`flex-wrap: nowrap`), lingiread said 0,32 rem vertikaalse puuteala ilma kõrgust kasvatamata. Jalus kannab ise kontaktiriba vahe (`padding-bottom: 4.9rem + safe-area-inset-bottom`), `body` padding eemaldati — nii ei jää erinevat tooni riba. Mõõdetud: riba nähtavana jääb jaluse viimase rea ja riba vahele **15 px**, kattumist ei ole.
+
+**Kontrollid:** build OK, `tsc --noEmit` puhas, ET/EN/FI 200, 360 / 390 / 412 px — horisontaalset kerimist 0 px, keelerida ühel real (34 px), telefonilink `tel:` ja keeled `/`, `/en/`, `/fi/` töötavad. Hero triiv, parallax ja klapp-avanemine kontrollitud töötavana.
