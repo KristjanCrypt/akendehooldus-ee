@@ -27,15 +27,15 @@
 
 /* --------------------------------------------------------------- tokens */
 :root {
-  --ink: #101419;
+  --ink: #16202b;
   --ink-raise: #151b22;
   --ink-soft: #1d252e;
   --paper: #f2ece2;
-  --paper-dim: rgba(242, 236, 226, 0.66);
+  --paper-dim: rgba(242, 236, 226, 0.74);
   --paper-faint: rgba(242, 236, 226, 0.4);
   --accent: #e4571b;
   --accent-warm: #f47a41;
-  --line: rgba(242, 236, 226, 0.14);
+  --line: rgba(242, 236, 226, 0.18);
   --line-strong: rgba(242, 236, 226, 0.28);
   --font: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --gutter: clamp(1.15rem, 4vw, 4.5rem);
@@ -520,10 +520,10 @@ ol {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(10, 13, 17, 0.66) 0%, rgba(10, 13, 17, 0.12) 26%,
-      rgba(10, 13, 17, 0.3) 58%, rgba(10, 13, 17, 0.93) 94%),
-    linear-gradient(96deg, rgba(10, 13, 17, 0.94) 0%, rgba(10, 13, 17, 0.82) 26%,
-      rgba(10, 13, 17, 0.45) 48%, rgba(10, 13, 17, 0) 72%);
+    linear-gradient(180deg, rgba(12, 16, 22, 0.5) 0%, rgba(12, 16, 22, 0.06) 26%,
+      rgba(12, 16, 22, 0.22) 58%, rgba(12, 16, 22, 0.88) 94%),
+    linear-gradient(96deg, rgba(12, 16, 22, 0.9) 0%, rgba(12, 16, 22, 0.72) 26%,
+      rgba(12, 16, 22, 0.34) 48%, rgba(12, 16, 22, 0) 72%);
 }
 
 .hero__inner {
@@ -924,7 +924,7 @@ ol {
 
 /* --------------------------------------------------------------- footer */
 .footer {
-  background: #0c1014;
+  background: #131c26;
   border-top: 1px solid var(--line);
   padding-block: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2rem);
 }
