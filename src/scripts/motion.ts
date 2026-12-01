@@ -19,7 +19,6 @@ let lenis: Lenis | null = null;
 let introTimeline: gsap.core.Timeline | null = null;
 let lenisTicker: ((time: number) => void) | null = null;
 let introGuard = 0;
-let heroVideo: HTMLVideoElement | null = null;
 
 /* ------------------------------------------------------------------ menu */
 function initMenu(): void {
@@ -102,31 +101,6 @@ function initMenu(): void {
   });
 }
 
-/* ------------------------------------------------------------ hero film */
-function initHeroVideo(): void {
-  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  heroVideo = video;
-  const src = video?.dataset.src;
-  if (!video || !src || window.innerWidth < 1024) return;
-
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (connection?.saveData) return;
-
-  video.src = src;
-  video.addEventListener(
-    'canplay',
-    () => {
-      video.classList.add('is-live');
-      void video.play().catch(() => {
-        video.classList.remove('is-live');
-        video.removeAttribute('src');
-      });
-    },
-    { once: true },
-  );
-  video.load();
-}
-
 /* --------------------------------------------------------------- anchors */
 function initAnchors(): void {
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
@@ -163,16 +137,12 @@ function initLenis(): void {
 
 function initHeroIntro(): void {
   const items = gsap.utils.toArray<HTMLElement>('[data-hero-item]');
-  const poster = document.querySelector<HTMLElement>('.hero__poster');
 
-  if (!items.length && !poster) return;
+  if (!items.length) return;
 
   const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
   introTimeline = timeline;
 
-  if (poster) {
-    timeline.from(poster, { scale: 1.07, duration: 2.4, ease: 'power2.out' }, 0);
-  }
   if (items.length) {
     // Move, never hide: the headline and CTAs stay readable from first paint.
     timeline.from(items, { y: 24, duration: 0.9, stagger: 0.07 }, 0.05);
@@ -237,7 +207,6 @@ function enhance(): void {
   initHeroIntro();
   initReveals();
   initParallax();
-  initHeroVideo();
   initNavState();
   initAnchors();
 
@@ -254,17 +223,10 @@ function enhance(): void {
     introTimeline?.kill();
     introTimeline = null;
 
-    gsap.set('[data-reveal], [data-hero-item], .hero__poster', { clearProps: 'all' });
+    gsap.set('[data-reveal], [data-hero-item]', { clearProps: 'all' });
     document.querySelectorAll<HTMLElement>('[data-parallax], [data-progress]').forEach((element) =>
       element.removeAttribute('style'),
     );
-
-    if (heroVideo) {
-      heroVideo.pause();
-      heroVideo.removeAttribute('src');
-      heroVideo.load();
-      heroVideo.classList.remove('is-live');
-    }
 
     if (lenisTicker) gsap.ticker.remove(lenisTicker);
     lenisTicker = null;

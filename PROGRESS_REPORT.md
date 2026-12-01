@@ -66,7 +66,8 @@ Avalik eelvaade (Cloudflare quick tunnel, ajutine): https://sox-liquid-chat-biza
 ### Hero
 - Pealkiri, nupud, telefon, menüü ja keelevalik muutmata.
 - Hero-pilt on **brändinguta** cinematic-kaader — tööbussi hero'sse ei genereeritud, päris buss on eraldi sektsioonis.
-- Püstine mobiilikaader (91 kB WebP), `<picture>` + media-põhine preload. Video loop renderdati samast kaadrist, et poster ja video klapiksid.
+- Püstine mobiilikaader (91 kB WebP), `<picture>` + media-põhine preload.
+- **Video eemaldatud.** `zoompan`-looping tekitas mikro-värinat ja silmaga nähtavat zoomi. Asemel on 40 s CSS-triiv (`scale(1) → 1.035`), mis on komposiitkihtidel sujuv, ei nõua kodekki ja seisab `prefers-reduced-motion` korral täielikult.
 
 ---
 
@@ -85,7 +86,7 @@ Avalik eelvaade (Cloudflare quick tunnel, ajutine): https://sox-liquid-chat-biza
 | ET / EN / FI lehed | kõik 200, `lang` ja tekstid õiged |
 | Kontaktiriba ei kata sisu | hero telefon nähtav, jalus nähtav, menüü riba kohal |
 | Avalik link | `/`, `/en/`, `/fi/`, `/media/van-real.webp` → 200 |
-| `dist/` maht | 6,5 MB → **3,5 MB** |
+| `dist/` maht | 6,5 MB → **2,3 MB** (video välja) |
 
 Projektis **ei ole** lint-skripti ega teste (`package.json`: `dev`, `build`, `preview`, `start`). Seetõttu jooksid build + TypeScripti tüübikontroll + visuaalne kontroll 1440 / 390 / 360 / 412 px.
 
@@ -105,7 +106,7 @@ Teenuse kirjeldused on neutraalsed „probleem → lahendus“ laused, mis ei v�
 
 - Päris telefon (iOS Safari / Android Chrome) — testitud ainult emuleeritud 360/390/412 px
 - Lighthouse / Core Web Vitals päris võrgus
-- Päris hero-video (praegu zoom staatilisest kaadrist)
+- Päris hero-video — praegu teadlikult staatiline pilt + CSS-triiv
 - Kliendi päris andmed — teadlikult väljas, kuni pole kinnitatud
 
 ---
@@ -113,6 +114,6 @@ Teenuse kirjeldused on neutraalsed „probleem → lahendus“ laused, mis ei v�
 ## 7. Järgmised sammud
 
 1. Ettevõtte andmed kliendilt → tagasi jalga
-2. Päris hero-video (5–10 s, blue hour) → `hero-loop.mp4`
+2. Soovi korral päris hero-video (5–10 s, blue hour)
 3. Päris telefonis testimine
 4. Kliendile näitamine

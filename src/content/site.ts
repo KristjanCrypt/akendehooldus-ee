@@ -60,7 +60,6 @@ export interface SiteContent {
     scrollHint: string;
     poster: string;
     posterAlt: string;
-    video: string;
   };
   trust: {
     kicker: string;
@@ -88,7 +87,6 @@ export interface SiteContent {
 
 const IMG = {
   hero: '/media/hero-poster.jpg',
-  video: '/media/hero-loop.mp4',
   van: '/media/van-real.jpg',
   services: [
     '/media/service-01.jpg',
@@ -132,7 +130,6 @@ const et: SiteContent = {
     poster: IMG.hero,
     posterAlt:
       'Hämaras kaubik klaasmaja ees, märg kivitänav peegeldab akendest tulevat sooja valgust.',
-    video: IMG.video,
   },
   trust: {
     kicker: 'akendehooldus.ee',
@@ -234,7 +231,6 @@ const en: SiteContent = {
     poster: IMG.hero,
     posterAlt:
       'A van in front of a glass house at dusk, the wet stone driveway reflecting warm light from the windows.',
-    video: IMG.video,
   },
   trust: {
     kicker: 'akendehooldus.ee',
@@ -335,7 +331,6 @@ const fi: SiteContent = {
     poster: IMG.hero,
     posterAlt:
       'Pakettiauto lasitalon edessä hämärässä, märkä kivipiha heijastaa ikkunoista tulevaa lämmintä valoa.',
-    video: IMG.video,
   },
   trust: {
     kicker: 'akendehooldus.ee',

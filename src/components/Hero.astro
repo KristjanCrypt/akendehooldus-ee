@@ -25,17 +25,6 @@ const { hero } = Astro.props;
         decoding="async"
       />
     </picture>
-    <video
-      class="hero__video"
-      data-hero-video
-      data-src={hero.video}
-      muted
-      loop
-      playsinline
-      preload="none"
-      poster="/media/hero-poster.jpg"
-      aria-hidden="true"
-      tabindex="-1"></video>
   </div>
 
   <div class="hero__shade" aria-hidden="true"></div>

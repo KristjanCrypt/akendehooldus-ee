@@ -503,23 +503,27 @@ ol {
   overflow: hidden;
 }
 
-.hero__poster,
-.hero__video {
+.hero__poster {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 34% 45%;
+  /* A 40 s drift instead of a video loop: no codec, no zoompan jitter, and it
+     stops completely under prefers-reduced-motion. */
+  transform-origin: 54% 56%;
+  will-change: transform;
+  animation: hero-drift 40s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
 
-.hero__video {
-  opacity: 0;
-  transition: opacity 1.2s var(--ease);
-}
-
-.hero__video.is-live {
-  opacity: 1;
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.035);
+  }
 }
 
 .hero__shade {
@@ -1114,8 +1118,7 @@ ol {
 /* ------------------------------------------------------- reduced motion */
 @media (max-width: 767px) {
   /* The portrait crop carries the composition; keep the van low in frame. */
-  .hero__poster,
-  .hero__video {
+  .hero__poster {
     object-position: 50% 58%;
   }
 
@@ -1152,6 +1155,11 @@ ol {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .hero__poster {
+    animation: none;
+    transform: none;
   }
 
   .scroll-hint__track::after {
