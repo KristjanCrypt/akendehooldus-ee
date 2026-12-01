@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="akendehooldus.ee">
+  <rect width="64" height="64" rx="6" fill="#101419"/>
+  <rect x="13" y="13" width="38" height="38" fill="none" stroke="#f2ece2" stroke-width="2.5" opacity="0.85"/>
+  <path d="M32 13v38M13 32h38" stroke="#e4571b" stroke-width="3"/>
+</svg>

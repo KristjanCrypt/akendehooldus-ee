@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Menu from '../components/Menu.astro';
+import Footer from '../components/Footer.astro';
+import { content, SITE_URL, type Locale } from '../content/site';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  /** Locale-stub pages render chrome only. */
+  minimal?: boolean;
+}
+
+const { locale, title, description, path, minimal = false } = Astro.props;
+const c = content[locale];
+const canonical = new URL(path, SITE_URL).href;
+const ogImage = new URL('/media/og-placeholder.jpg', SITE_URL).href;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="alternate" hreflang="et" href={new URL('/', SITE_URL).href} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', SITE_URL).href} />
+    <link rel="alternate" hreflang="fi" href={new URL('/fi/', SITE_URL).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', SITE_URL).href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="akendehooldus.ee" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={locale === 'et' ? 'et_EE' : locale === 'fi' ? 'fi_FI' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#101419" />
+    {minimal && <meta name="robots" content="noindex" />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/inter-tight-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/media/hero-poster.webp"
+      type="image/webp"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/media/hero-poster-mobile.webp"
+      type="image/webp"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">{c.skipLink}</a>
+
+    <Nav locale={locale} minimal={minimal} />
+    {!minimal && <Menu links={c.nav.links} note={c.menu.note} closeLabel={c.nav.close} />}
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

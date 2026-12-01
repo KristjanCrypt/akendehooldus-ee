@@ -1,0 +1,16 @@
+---
+import type { SiteContent } from '../content/site';
+
+interface Props {
+  fenestra: SiteContent['fenestra'];
+}
+
+const { fenestra } = Astro.props;
+---
+
+<section class="fenestra" id="fenestra" aria-labelledby="fenestra-line">
+  <div class="shell">
+    <h2 class="fenestra__line" id="fenestra-line" data-reveal>{fenestra.line}</h2>
+    <div class="fenestra__rule" aria-hidden="true" data-reveal></div>
+  </div>
+</section>

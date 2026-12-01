@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Brand from '../components/Brand.astro';
+import Services from '../components/Services.astro';
+import Fenestra from '../components/Fenestra.astro';
+import Work from '../components/Work.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { content } from '../content/site';
+
+const c = content.et;
+---
+
+<Base locale="et" title={c.meta.title} description={c.meta.description} path="/">
+  <Hero hero={c.hero} />
+  <Brand brand={c.brand} />
+  <Services services={c.services} />
+  <Fenestra fenestra={c.fenestra} />
+  <Work work={c.work} />
+  <FinalCta cta={c.cta} />
+</Base>

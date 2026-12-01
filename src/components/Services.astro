@@ -1,0 +1,40 @@
+---
+import type { SiteContent } from '../content/site';
+
+interface Props {
+  services: SiteContent['services'];
+}
+
+const { services } = Astro.props;
+---
+
+<section class="services section" id="services" aria-labelledby="services-heading">
+  <div class="shell">
+    <header class="services__head">
+      <p class="kicker" data-reveal>{services.kicker}</p>
+      <h2 class="services__heading" id="services-heading" data-reveal>{services.heading}</h2>
+    </header>
+
+    <ol class="services__list">
+      {
+        services.items.map((item) => (
+          <li class="service">
+            <div class="service__row">
+              <h3 class="service__name">{item.name}</h3>
+              <figure class="service__media" data-reveal>
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width="1200"
+                  height="686"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

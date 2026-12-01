@@ -1,0 +1,59 @@
+---
+import { content, LOCALES, type Locale } from '../content/site';
+
+interface Props {
+  locale: Locale;
+  minimal?: boolean;
+}
+
+const { locale, minimal = false } = Astro.props;
+const c = content[locale];
+const homeHref = locale === 'et' ? '/' : `/${locale}/`;
+---
+
+<header class="nav" data-nav>
+  <div class="shell nav__inner">
+    <a class="nav__brand" href={homeHref} aria-label="akendehooldus.ee">
+      akendehooldus<span>.ee</span>
+    </a>
+
+    <div class="nav__right">
+      {
+        !minimal && (
+          <button
+            class="nav__menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-menu"
+            data-menu-trigger
+            data-label-open={c.nav.menu}
+            data-label-close={c.nav.close}
+          >
+            <span data-menu-label>{c.nav.menu}</span>
+            <span class="nav__menu-icon" aria-hidden="true"></span>
+          </button>
+        )
+      }
+
+      <nav class="lang" aria-label={c.nav.langLabel}>
+        <ul>
+          {
+            LOCALES.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  hreflang={item.code}
+                  lang={item.code}
+                  aria-current={item.code === locale ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+</header>

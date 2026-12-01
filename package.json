@@ -1,0 +1,21 @@
+{
+  "name": "akendehooldus-ee",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cinematic prototype site for akendehooldus.ee",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.2.5",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.18"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,65 @@
+---
+import { PHONE, type SiteContent } from '../content/site';
+
+interface Props {
+  hero: SiteContent['hero'];
+}
+
+const { hero } = Astro.props;
+---
+
+<section class="hero" id="hero" aria-label="akendehooldus.ee">
+  <div class="hero__media">
+    <picture class="hero__picture">
+      <!-- Portrait crop for phones: 95 kB instead of 439 kB. -->
+      <source media="(max-width: 767px)" srcset="/media/hero-poster-mobile.webp" type="image/webp" />
+      <source media="(max-width: 767px)" srcset="/media/hero-poster-mobile.jpg" type="image/jpeg" />
+      <source srcset="/media/hero-poster.webp" type="image/webp" />
+      <img
+        class="hero__poster"
+        src={hero.poster}
+        alt={hero.posterAlt}
+        width="1344"
+        height="768"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <video
+      class="hero__video"
+      data-hero-video
+      data-src={hero.video}
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster="/media/hero-poster.jpg"
+      aria-hidden="true"
+      tabindex="-1"></video>
+  </div>
+
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="shell hero__inner">
+    <div class="hero__body">
+      <h1 class="hero__title" data-hero-item>{hero.headline} {hero.headlineAccent && <em class="hero__title-accent">{hero.headlineAccent}</em>}</h1>
+      <p class="hero__support" data-hero-item>{hero.support}</p>
+
+      <div class="hero__actions" data-hero-item>
+        <a class="btn btn--primary" href="#contact">
+          {hero.primaryCta}
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost" href="#services">{hero.secondaryCta}</a>
+      </div>
+    </div>
+
+    <div class="hero__foot" data-hero-item>
+      <span class="scroll-hint">
+        <span class="scroll-hint__track" aria-hidden="true"></span>
+        {hero.scrollHint}
+      </span>
+      <a class="hero__phone" href={PHONE.href}>{PHONE.display}</a>
+    </div>
+  </div>
+</section>
