@@ -41,14 +41,13 @@ Self-hosted variable font: Inter Tight (SIL Open Font License, see
 spec/SPEC.md                  frozen brief (do not edit)
 src/
   content/site.ts             single typed source of copy + contact data
-  layouts/Base.astro          document shell: meta, hreflang, nav, menu, footer
+  layouts/Base.astro          document shell: meta, hreflang, nav, footer
   components/
-    Nav.astro                 fixed nav: wordmark, menu trigger, ET/EN/FI
-    Menu.astro                fullscreen menu overlay
+    Nav.astro                 fixed nav: wordmark, section links, ET/EN/FI
     Hero.astro                full-viewport media, headline, CTAs, scroll hint
     Services.astro            staged service scenes (alternating stills)
     QuoteForm.astro           quote request form (fields, files, states)
-    Fenestra.astro            standalone "Fenestra akende ainuhooldaja" panel
+    Fenestra.astro            Fenestra maintenance info block (heading + line)
     FinalCta.astro            contact section that hosts the quote form
     Footer.astro              contact + labelled company-data placeholders
   pages/
@@ -149,14 +148,22 @@ Only the supplied business facts are used:
 
 - brand `akendehooldus.ee`, phone `+372 5633 4505`
 - the five services, verbatim
-- `Fenestra akende ainuhooldaja`
+- `Fenestra akende hooldus ja remont` — an information heading, not a nav entry
 
 No testimonials, customer numbers, years of experience, addresses, completed
 projects, guarantees, prices or registration data exist anywhere in `src/`.
-Unknown company data is rendered as a visible `[PLACEHOLDER: …]` in the footer.
-The Fenestra line is presented on its own so it does not narrow the service
-scope. EN and FI routes exist and are linked from the language switcher, but
-render `[TRANSLATION PENDING]` instead of machine-written copy.
+Nothing on the page claims an official Fenestra partnership or representation:
+the Fenestra block only describes the maintenance and repair work, as real
+HTML text under an `h2`. ET/EN/FI are all fully translated.
+
+## Navigation
+
+One page, so the header carries no menu overlay and no hamburger: on phones it
+is the wordmark plus ET/EN/FI; from 900 px it adds *Teenused* and *Kontakt*.
+The wordmark returns to the top (`#top`), the two links scroll with the fixed
+header's height as offset (the same handler covers the hero's *Vaata teenuseid*
+and the footer links). Fenestra appears in the page body as information, never
+as a navigation item.
 
 ## Status
 

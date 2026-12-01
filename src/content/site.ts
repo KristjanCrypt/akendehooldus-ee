@@ -49,8 +49,7 @@ export interface ServiceItem {
 export interface SiteContent {
   meta: { title: string; description: string };
   skipLink: string;
-  nav: { menu: string; close: string; langLabel: string; links: NavLink[] };
-  menu: { title: string; note: string };
+  nav: { langLabel: string; sectionLabel: string; links: NavLink[] };
   hero: {
     headline: string;
     headlineAccent?: string;
@@ -71,7 +70,7 @@ export interface SiteContent {
     alt: string;
   };
   services: { kicker: string; heading: string; items: ServiceItem[] };
-  fenestra: { kicker: string; line: string };
+  fenestra: { kicker: string; heading: string; text: string };
   cta: { kicker: string; heading: string; text: string; button: string; note: string };
   contactBar: { call: string; quote: string; label: string };
   footer: {
@@ -79,7 +78,7 @@ export interface SiteContent {
     menuLabel: string;
     langLabel: string;
     copyright: string;
-    fenestraLine: string;
+    tagline: string;
   };
 }
 
@@ -103,22 +102,16 @@ const et: SiteContent = {
   meta: {
     title: 'akendehooldus.ee — akende remont, hooldus ja reguleerimine',
     description:
-      'Akende remont ja hooldus, akende reguleerimine, tihendite vahetus, klaaspakettide vahetus ja silikoonimistööd. Fenestra akende ainuhooldaja.',
+      'Akende remont ja hooldus, akende reguleerimine, tihendite vahetus, klaaspakettide vahetus ja silikoonimistööd. Hooldame ja reguleerime ka Fenestra aknaid.',
   },
   skipLink: 'Sisu juurde',
   nav: {
-    menu: 'Menüü',
-    close: 'Sulge',
     langLabel: 'Keel',
+    sectionLabel: 'Sisulehed',
     links: [
       { label: 'Teenused', href: '#services' },
-      { label: 'Fenestra', href: '#fenestra' },
       { label: 'Kontakt', href: '#contact' },
     ],
-  },
-  menu: {
-    title: 'Menüü',
-    note: 'Akende remont, hooldus ja reguleerimine.',
   },
   hero: {
     headline: 'AKNAD, MIS TÖÖTAVAD',
@@ -178,8 +171,9 @@ const et: SiteContent = {
     ],
   },
   fenestra: {
-    kicker: 'Fenestra',
-    line: 'Fenestra akende ainuhooldaja',
+    kicker: 'Teenus',
+    heading: 'Fenestra akende hooldus ja remont',
+    text: 'Hooldame ja reguleerime Fenestra aknaid ning vahetame kulunud tihendeid.',
   },
   cta: {
     kicker: 'Kontakt',
@@ -194,7 +188,7 @@ const et: SiteContent = {
     menuLabel: 'Menüü',
     langLabel: 'Keel',
     copyright: '© akendehooldus.ee',
-    fenestraLine: 'Fenestra akende ainuhooldaja',
+    tagline: 'Akende remont, hooldus ja reguleerimine.',
   },
 };
 
@@ -204,22 +198,16 @@ const en: SiteContent = {
   meta: {
     title: 'akendehooldus.ee — window repair, maintenance and adjustment',
     description:
-      'Window repair and maintenance, window adjustment, seal replacement, glazing unit replacement and silicone sealing works. The sole maintenance partner for Fenestra windows.',
+      'Window repair and maintenance, window adjustment, seal replacement, glazing unit replacement and silicone sealing works. We also service and adjust Fenestra windows.',
   },
   skipLink: 'Skip to content',
   nav: {
-    menu: 'Menu',
-    close: 'Close',
     langLabel: 'Language',
+    sectionLabel: 'Sections',
     links: [
       { label: 'Services', href: '#services' },
-      { label: 'Fenestra', href: '#fenestra' },
       { label: 'Contact', href: '#contact' },
     ],
-  },
-  menu: {
-    title: 'Menu',
-    note: 'Window repair, maintenance and adjustment.',
   },
   hero: {
     headline: 'WINDOWS THAT WORK',
@@ -278,8 +266,9 @@ const en: SiteContent = {
     ],
   },
   fenestra: {
-    kicker: 'Fenestra',
-    line: 'The sole maintenance partner for Fenestra windows',
+    kicker: 'Service',
+    heading: 'Fenestra window maintenance and repair',
+    text: 'We service and adjust Fenestra windows and replace worn seals.',
   },
   cta: {
     kicker: 'Contact',
@@ -294,7 +283,7 @@ const en: SiteContent = {
     menuLabel: 'Menu',
     langLabel: 'Language',
     copyright: '© akendehooldus.ee',
-    fenestraLine: 'The sole maintenance partner for Fenestra windows',
+    tagline: 'Window repair, maintenance and adjustment.',
   },
 };
 
@@ -304,22 +293,16 @@ const fi: SiteContent = {
   meta: {
     title: 'akendehooldus.ee — ikkunoiden korjaus, huolto ja säätö',
     description:
-      'Ikkunoiden korjaus ja huolto, ikkunoiden säätö, tiivisteiden vaihto, eristyslasien vaihto ja silikonointityöt. Fenestra-ikkunoiden ainoa huoltaja.',
+      'Ikkunoiden korjaus ja huolto, ikkunoiden säätö, tiivisteiden vaihto, eristyslasien vaihto ja silikonointityöt. Huollamme ja säädämme myös Fenestra-ikkunoita.',
   },
   skipLink: 'Siirry sisältöön',
   nav: {
-    menu: 'Valikko',
-    close: 'Sulje',
     langLabel: 'Kieli',
+    sectionLabel: 'Osiot',
     links: [
       { label: 'Palvelut', href: '#services' },
-      { label: 'Fenestra', href: '#fenestra' },
       { label: 'Yhteystiedot', href: '#contact' },
     ],
-  },
-  menu: {
-    title: 'Valikko',
-    note: 'Ikkunoiden korjaus, huolto ja säätö.',
   },
   hero: {
     headline: 'IKKUNAT, JOTKA TOIMIVAT',
@@ -379,8 +362,9 @@ const fi: SiteContent = {
     ],
   },
   fenestra: {
-    kicker: 'Fenestra',
-    line: 'Fenestra-ikkunoiden ainoa huoltaja',
+    kicker: 'Palvelu',
+    heading: 'Fenestra-ikkunoiden huolto ja korjaus',
+    text: 'Huollamme ja säädämme Fenestra-ikkunoita sekä vaihdamme kuluneet tiivisteet.',
   },
   cta: {
     kicker: 'Yhteystiedot',
@@ -395,7 +379,7 @@ const fi: SiteContent = {
     menuLabel: 'Valikko',
     langLabel: 'Kieli',
     copyright: '© akendehooldus.ee',
-    fenestraLine: 'Fenestra-ikkunoiden ainoa huoltaja',
+    tagline: 'Ikkunoiden korjaus, huolto ja säätö.',
   },
 };
 

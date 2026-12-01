@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
-import Menu from '../components/Menu.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
 import QuoteDialog from '../components/QuoteDialog.astro';
@@ -72,12 +71,11 @@ const ogImage = new URL('/media/og-image.jpg', SITE_URL).href;
       fetchpriority="high"
     />
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">{c.skipLink}</a>
 
     <Nav locale={locale} minimal={minimal} />
-    {!minimal && <Menu links={c.nav.links} note={c.menu.note} closeLabel={c.nav.close} />}
-
+    
     <main id="main">
       <slot />
     </main>

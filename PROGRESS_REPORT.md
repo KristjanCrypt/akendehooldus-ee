@@ -223,3 +223,17 @@ Mõlemad soojalt gradeeritud (`rs +0.04 / bs −0.025`), et sobida ülejäänud 
 **Kontaktisektsioon:** pikk vorm on eemaldatud koos reserveeritud ruumiga. Alles pealkiri, lühitekst, oranž „Küsi pakkumist“ nupp ja klikatav telefon. Sektsiooni kõrgus mobiilis ~408 px.
 
 **Kontrollid:** avamine kõigist neljast nupust; sulgemine X-iga ja Escape'iga; fookuse tagastus; kerimisasendi taastus (1600 → 1600); teksti ja foto säilimine taasavamisel; taustaklõps ei sulge; taustfookus blokeeritud; taust ei keri (scrollY muutumatu); mobiilis riba peidetud ja `html` overflow hidden; 360/390/412 px ilma horisontaalse kerimiseta; klaviatuuri kõrgusel (520 px) kleepuv pealkiri + saatmisnupp nähtavad; ET/EN/FI pealkirjad; valideerimine ja saatmine modaali sees töötavad (õnnestumine lokaalse SMTP-testserveriga, seadistamata server annab ausa veateate); pärast saatmist sulgemine tühjendab vormi.
+
+---
+
+## 14. Navigatsiooni lihtsustamine (kaheksas pass)
+
+**Menüü välja:** eemaldatud MENÜÜ nupp ja hamburger, `Menu.astro`, täisekraani overlay, selle CSS (`.menu*`, `.nav__menu*`), `initMenu()` koos fookuslõksu/inert/scroll-lukuga ja `Base.astro` import. Järele ei jäänud ühtki `[data-menu]` elementi ega peidetud kihti: `elementFromPoint` annab hero elemendi, `body/html` overflow on normaalne ja kerimine töötab.
+
+**Päis:** mobiilis logo + ET/EN/FI; alates 900 px lisaks Teenused ja Kontakt. Logo viib `#top` (scroll 0), sektsioonilingid arvestavad päise kõrgusega (Teenused top 99 px, päis 84 px). Hero „Vaata teenuseid“ töötab endiselt (`#services`, top 99 px).
+
+**Fenestra:** lingid eemaldatud päisest ja jalusest; sektsioon jääb lehele infoplokina. Uus `h2` „Fenestra akende hooldus ja remont“ + kirjeldus „Hooldame ja reguleerime Fenestra aknaid ning vahetame kulunud tihendeid.“ (EN/FI tõlgitud). Pealkirjade hierarhia: üks `h1`, sektsioonid `h2`, teenused `h3`. Väide „Fenestra akende ainuhooldaja“ eemaldatud ka meta-kirjeldusest ja jaluse reast; kontroll: `grep ainuhooldaja` annab 0 kõigis kolmes buildis.
+
+**Jalus:** menüüs ainult Teenused ja Kontakt, keeled ühel real ka desktopil (varem vertikaalselt), kontaktandmed ja copyright alles. Jalus 293 px desktopil, 393 px mobiilis.
+
+**Kontrollid:** 360/390/412 px overflow 0; päis 63 px mobiilis; pakkumisvorm avaneb ja sulgub, pärast sulgemist kerib leht ja navilingid töötavad; ET/EN/FI päised, Fenestra plokk ja jalus; e-posti saatmise loogika muutmata.

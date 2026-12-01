@@ -8,13 +8,16 @@ interface Props {
 const { fenestra } = Astro.props;
 ---
 
-<section class="fenestra" id="fenestra" aria-labelledby="fenestra-line">
+<section class="fenestra" id="fenestra" aria-labelledby="fenestra-heading">
   <picture class="fenestra__bg" aria-hidden="true">
     <source srcset="/media/fenestra-glass.webp" type="image/webp" />
     <img src="/media/fenestra-glass.jpg" alt="" width="1400" height="788" loading="lazy" decoding="async" />
   </picture>
   <div class="shell fenestra__inner">
     <p class="kicker fenestra__kicker">{fenestra.kicker}</p>
-    <h2 class="fenestra__line" id="fenestra-line">{fenestra.line}</h2>
+    <div class="fenestra__copy">
+      <h2 class="fenestra__heading" id="fenestra-heading">{fenestra.heading}</h2>
+      <p class="fenestra__text">{fenestra.text}</p>
+    </div>
   </div>
 </section>

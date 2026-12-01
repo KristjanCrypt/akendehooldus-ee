@@ -20,87 +20,6 @@ let introTimeline: gsap.core.Timeline | null = null;
 let lenisTicker: ((time: number) => void) | null = null;
 let introGuard = 0;
 
-/* ------------------------------------------------------------------ menu */
-function initMenu(): void {
-  const trigger = document.querySelector<HTMLButtonElement>('[data-menu-trigger]');
-  const menu = document.querySelector<HTMLElement>('[data-menu]');
-  if (!trigger || !menu) return;
-
-  const closeButton = menu.querySelector<HTMLButtonElement>('[data-menu-close]');
-  const label = trigger.querySelector<HTMLElement>('[data-menu-label]');
-  const openLabel = trigger.dataset.labelOpen ?? '';
-  const closeLabel = trigger.dataset.labelClose ?? '';
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Everything outside the overlay must leave the tab order while it is open.
-  const pageRegions = Array.from(
-    document.querySelectorAll<HTMLElement>('nav, main, footer, .skip'),
-  );
-  const setPageInert = (on: boolean): void => {
-    pageRegions.forEach((region) => {
-      region.inert = on;
-    });
-  };
-  let isOpen = false;
-  let closeTimer = 0;
-
-  const setOpen = (next: boolean): void => {
-    if (next === isOpen) return;
-    isOpen = next;
-    window.clearTimeout(closeTimer);
-
-    trigger.setAttribute('aria-expanded', String(next));
-    if (label) label.textContent = next ? closeLabel : openLabel;
-
-    if (next) {
-      menu.hidden = false;
-      menu.setAttribute('aria-hidden', 'false');
-      setPageInert(true);
-      document.body.style.overflow = 'hidden';
-      lenis?.stop();
-      window.requestAnimationFrame(() => menu.classList.add('is-open'));
-      window.setTimeout(() => closeButton?.focus({ preventScroll: true }), reduce ? 0 : 220);
-    } else {
-      menu.classList.remove('is-open');
-      menu.setAttribute('aria-hidden', 'true');
-      setPageInert(false);
-      document.body.style.overflow = '';
-      lenis?.start();
-      trigger.focus({ preventScroll: true });
-      closeTimer = window.setTimeout(() => {
-        if (!isOpen) menu.hidden = true;
-      }, 480);
-    }
-  };
-
-  trigger.addEventListener('click', () => setOpen(!isOpen));
-  closeButton?.addEventListener('click', () => setOpen(false));
-  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isOpen) setOpen(false);
-  });
-
-  // Belt and braces: keep Tab cycling inside the overlay even where `inert`
-  // is unsupported.
-  menu.addEventListener('keydown', (event) => {
-    if (event.key !== 'Tab' || !isOpen) return;
-    const focusable = Array.from(
-      menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
-    ).filter((element) => element.offsetParent !== null);
-    if (focusable.length === 0) return;
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-}
-
 /* --------------------------------------------------------------- anchors */
 function initAnchors(): void {
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
@@ -315,7 +234,6 @@ function enhance(): void {
   });
 }
 
-initMenu();
 initDialogScrollLock();
 
 if (reduceMotion.matches) {
