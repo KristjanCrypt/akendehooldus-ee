@@ -1,5 +1,5 @@
 ---
-import { content, LOCALES, PHONE, type Locale } from '../content/site';
+import { content, LOCALES, PATHS, PHONE, EMAIL, type Locale, type NavKey } from '../content/site';
 
 interface Props {
   locale: Locale;
@@ -7,7 +7,19 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = content[locale];
-const home = locale === 'et' ? '/' : `/${locale}/`;
+const home = PATHS.home[locale];
+
+// Section links point back to the home page when used from a subpage.
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const pageKey: 'home' | 'prices' | 'parts' =
+  path === PATHS.prices[locale] ? 'prices' : path === PATHS.parts[locale] ? 'parts' : 'home';
+const langHref = (code: Locale): string => PATHS[pageKey][code];
+
+const hrefFor = (key: NavKey): string => {
+  if (key === 'prices') return PATHS.prices[locale];
+  if (key === 'parts') return PATHS.parts[locale];
+  return `${home}${key === 'services' ? '#services' : '#contact'}`;
+};
 ---
 
 <footer class="footer" id="footer">
@@ -21,12 +33,13 @@ const home = locale === 'et' ? '/' : `/${locale}/`;
       <div class="footer__col footer__col--phone">
         <p class="footer__label">{c.footer.contactLabel}</p>
         <a class="footer__phone" href={PHONE.href}>{PHONE.display}</a>
+        <a class="footer__email" href={EMAIL.href}>{EMAIL.display}</a>
       </div>
 
       <div class="footer__col footer__col--menu">
         <p class="footer__label">{c.footer.menuLabel}</p>
         <nav class="footer__links" aria-label={c.footer.menuLabel}>
-          {c.nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
+          {c.nav.links.map((link) => <a href={hrefFor(link.key)}>{link.label}</a>)}
         </nav>
       </div>
 
@@ -35,7 +48,7 @@ const home = locale === 'et' ? '/' : `/${locale}/`;
         <nav class="footer__links footer__links--lang" aria-label={c.footer.langLabel}>
           {
             LOCALES.map((item) => (
-              <a href={item.href} aria-current={item.code === locale ? 'page' : undefined}>
+              <a href={langHref(item.code)} aria-current={item.code === locale ? 'page' : undefined}>
                 {item.label}
               </a>
             ))
@@ -46,6 +59,7 @@ const home = locale === 'et' ? '/' : `/${locale}/`;
 
     <div class="footer__bottom">
       <span>{c.footer.copyright}</span>
+      <span>{c.footer.companyLine}</span>
     </div>
   </div>
 </footer>

@@ -11,11 +11,20 @@ interface Props {
   title: string;
   description: string;
   path: string;
+  /** Where the other locales of this same page live. */
+  alternates?: Record<Locale, string>;
   /** Locale-stub pages render chrome only. */
   minimal?: boolean;
 }
 
-const { locale, title, description, path, minimal = false } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  path,
+  alternates = { et: '/', en: '/en/', fi: '/fi/' },
+  minimal = false,
+} = Astro.props;
 const c = content[locale];
 const canonical = new URL(path, SITE_URL).href;
 const ogImage = new URL('/media/og-image.jpg', SITE_URL).href;
@@ -30,10 +39,10 @@ const ogImage = new URL('/media/og-image.jpg', SITE_URL).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
 
-    <link rel="alternate" hreflang="et" href={new URL('/', SITE_URL).href} />
-    <link rel="alternate" hreflang="en" href={new URL('/en/', SITE_URL).href} />
-    <link rel="alternate" hreflang="fi" href={new URL('/fi/', SITE_URL).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL('/', SITE_URL).href} />
+    <link rel="alternate" hreflang="et" href={new URL(alternates.et, SITE_URL).href} />
+    <link rel="alternate" hreflang="en" href={new URL(alternates.en, SITE_URL).href} />
+    <link rel="alternate" hreflang="fi" href={new URL(alternates.fi, SITE_URL).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.et, SITE_URL).href} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="akendehooldus.ee" />

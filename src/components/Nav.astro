@@ -1,5 +1,5 @@
 ---
-import { content, LOCALES, type Locale } from '../content/site';
+import { content, LOCALES, PATHS, type Locale, type NavKey } from '../content/site';
 
 interface Props {
   locale: Locale;
@@ -8,11 +8,33 @@ interface Props {
 
 const { locale, minimal = false } = Astro.props;
 const c = content[locale];
+
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const onHome = path === PATHS.home[locale];
+
+// Section links stay on the home page: from a subpage they carry the home path.
+const hrefFor = (key: NavKey): string => {
+  if (key === 'prices') return PATHS.prices[locale];
+  if (key === 'parts') return PATHS.parts[locale];
+  const hash = key === 'services' ? '#services' : '#contact';
+  return onHome ? hash : `${PATHS.home[locale]}${hash}`;
+};
+
+// The language switcher stays on the same page when one exists.
+const pageKey: 'home' | 'prices' | 'parts' =
+  path === PATHS.prices[locale] ? 'prices' : path === PATHS.parts[locale] ? 'parts' : 'home';
+const langHref = (code: Locale): string => PATHS[pageKey][code];
+
+const currentFor = (key: NavKey): 'page' | undefined => {
+  if (key === 'prices' && path === PATHS.prices[locale]) return 'page';
+  if (key === 'parts' && path === PATHS.parts[locale]) return 'page';
+  return undefined;
+};
 ---
 
 <header class="nav" data-nav>
   <div class="shell nav__inner">
-    <a class="nav__brand" href="#top" aria-label="akendehooldus.ee">
+    <a class="nav__brand" href={onHome ? '#top' : PATHS.home[locale]} aria-label="akendehooldus.ee">
       akendehooldus<span>.ee</span>
     </a>
 
@@ -21,7 +43,7 @@ const c = content[locale];
         !minimal && (
           <nav class="nav__links" aria-label={c.nav.sectionLabel}>
             {c.nav.links.map((link) => (
-              <a href={link.href}>{link.label}</a>
+              <a href={hrefFor(link.key)} aria-current={currentFor(link.key)}>{link.label}</a>
             ))}
           </nav>
         )
@@ -33,7 +55,7 @@ const c = content[locale];
             LOCALES.map((item) => (
               <li>
                 <a
-                  href={item.href}
+                  href={langHref(item.code)}
                   hreflang={item.code}
                   lang={item.code}
                   aria-current={item.code === locale ? 'page' : undefined}

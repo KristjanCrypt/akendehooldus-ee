@@ -1,0 +1,43 @@
+---
+import { PRICE_PREVIEW_IDS, PRICES, VAT_NOTE, formatPrice } from '../content/prices';
+import { PATHS, type Locale, type SiteContent } from '../content/site';
+
+interface Props {
+  copy: SiteContent['pricesPreview'];
+  locale: Locale;
+}
+
+const { copy, locale } = Astro.props;
+const rows = PRICES.filter((row) => (PRICE_PREVIEW_IDS as readonly string[]).includes(row.id)).map(
+  (row) => ({ ...row, rendered: formatPrice(row.price, locale) }),
+);
+---
+
+<section class="preview preview--prices section" aria-labelledby="prices-preview-heading">
+  <div class="shell preview__grid">
+    <div class="preview__body" data-reveal>
+      <p class="kicker">{copy.kicker}</p>
+      <h2 class="preview__heading" id="prices-preview-heading">{copy.heading}</h2>
+      <p class="preview__text">{copy.text}</p>
+      <p class="preview__note">{VAT_NOTE[locale]}</p>
+      <a class="btn btn--ghost preview__cta" href={PATHS.prices[locale]}>
+        {copy.cta}
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <ul class="preview-prices" data-reveal>
+      {
+        rows.map((row) => (
+          <li>
+            <span class="preview-prices__name">{row.name[locale]}</span>
+            <span class="preview-prices__value">
+              {row.rendered.value}
+              {row.rendered.unit && <span class="preview-prices__unit">/ {row.rendered.unit}</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

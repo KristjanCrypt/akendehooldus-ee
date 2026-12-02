@@ -1,11 +1,12 @@
 ---
-import { PHONE, type SiteContent } from '../content/site';
+import { COMPANY, PHONE, type SiteContent } from '../content/site';
 
 interface Props {
   trust: SiteContent['trust'];
+  about: SiteContent['about'];
 }
 
-const { trust } = Astro.props;
+const { trust, about } = Astro.props;
 ---
 
 <section class="trust" id="trust" aria-labelledby="trust-heading">
@@ -31,6 +32,31 @@ const { trust } = Astro.props;
         <a class="btn btn--primary" href="#quote" data-quote-open>{trust.cta}</a>
         <span class="trust__or">{trust.phoneNote}</span>
         <a class="trust__phone" href={PHONE.href}>{PHONE.display}</a>
+      </div>
+
+      <div class="trust__about">
+        <p class="kicker trust__about-kicker">{about.kicker}</p>
+        <h3 class="trust__about-heading">{about.heading}</h3>
+        <p class="trust__about-text">{about.text}</p>
+
+        <dl class="trust__facts">
+          <div>
+            <dt>{about.labels.company}</dt>
+            <dd>{COMPANY.legalName}</dd>
+          </div>
+          <div>
+            <dt>{about.labels.registry}</dt>
+            <dd>{COMPANY.registryCode}</dd>
+          </div>
+          <div>
+            <dt>{about.labels.vat}</dt>
+            <dd>{COMPANY.vat}</dd>
+          </div>
+          <div>
+            <dt>{about.labels.person}</dt>
+            <dd>{COMPANY.contactName}</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </div>

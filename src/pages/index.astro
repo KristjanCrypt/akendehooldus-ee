@@ -4,16 +4,26 @@ import Hero from "../components/Hero.astro";
 import Trust from "../components/Trust.astro";
 import Services from "../components/Services.astro";
 import Fenestra from "../components/Fenestra.astro";
+import PricesPreview from "../components/PricesPreview.astro";
+import PartsPreview from "../components/PartsPreview.astro";
 import FinalCta from "../components/FinalCta.astro";
 import { content } from "../content/site";
 
 const c = content.et;
 ---
 
-<Base locale="et" title={c.meta.title} description={c.meta.description} path="/">
+<Base
+  locale="et"
+  title={c.meta.title}
+  description={c.meta.description}
+  path="/"
+  alternates={{ et: "/", en: "/en/", fi: "/fi/" }}
+>
   <Hero hero={c.hero} />
-  <Trust trust={c.trust} />
+  <Trust trust={c.trust} about={c.about} />
   <Services services={c.services} />
   <Fenestra fenestra={c.fenestra} />
-  <FinalCta cta={c.cta} locale="et" />
+  <PricesPreview copy={c.pricesPreview} locale="et" />
+  <PartsPreview copy={c.partsPreview} locale="et" />
+  <FinalCta cta={c.cta} about={c.about} locale="et" />
 </Base>

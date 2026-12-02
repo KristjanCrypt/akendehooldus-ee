@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import { content, EMAIL, PATHS, PHONE } from '../../content/site';
+
+const c = content.fi;
+const page = c.pages.prices;
+---
+
+<Base
+  locale="fi"
+  title={page.meta.title}
+  description={page.meta.description}
+  path={PATHS.prices.fi}
+  alternates={PATHS.prices}
+>
+  <header class="page-head">
+    <div class="shell">
+      <p class="kicker">{page.kicker}</p>
+      <h1 class="page-head__title">{page.heading}</h1>
+      <p class="page-head__intro">{page.intro}</p>
+    </div>
+  </header>
+
+  <section class="page-body">
+    <div class="shell">
+      <PriceTable locale="fi" labels={page.tableLabels} />
+
+      <div class="page-foot">
+        <p class="page-head__note">{page.note}</p>
+
+        <div class="page-actions">
+          <a class="btn btn--primary" href="#quote" data-quote-open>
+            {page.cta}
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <span class="page-actions__or">{c.cta.note}</span>
+          <a class="page-actions__phone" href={PHONE.href}>{PHONE.display}</a>
+          <a class="page-actions__mail" href={EMAIL.href}>{EMAIL.display}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

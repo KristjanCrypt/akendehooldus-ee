@@ -1,13 +1,14 @@
 ---
 import { formContent } from '../content/form';
-import { PHONE, type Locale, type SiteContent } from '../content/site';
+import { COMPANY, EMAIL, PHONE, type Locale, type SiteContent } from '../content/site';
 
 interface Props {
   cta: SiteContent['cta'];
+  about: SiteContent['about'];
   locale: Locale;
 }
 
-const { cta, locale } = Astro.props;
+const { cta, about, locale } = Astro.props;
 const f = formContent[locale];
 ---
 
@@ -25,6 +26,31 @@ const f = formContent[locale];
       <span class="cta__or">{cta.note}</span>
       <a class="cta__phone" href={PHONE.href}>{PHONE.display}</a>
     </div>
+
+    <p class="cta__response">{cta.response}</p>
+
+    <dl class="cta__details" aria-label={cta.detailsLabel}>
+      <div>
+        <dt>{about.labels.company}</dt>
+        <dd>{COMPANY.legalName}</dd>
+      </div>
+      <div>
+        <dt>{about.labels.registry}</dt>
+        <dd>{COMPANY.registryCode}</dd>
+      </div>
+      <div>
+        <dt>{about.labels.vat}</dt>
+        <dd>{COMPANY.vat}</dd>
+      </div>
+      <div>
+        <dt>{about.labels.person}</dt>
+        <dd>{COMPANY.contactName}</dd>
+      </div>
+      <div>
+        <dt>{about.labels.email}</dt>
+        <dd><a href={EMAIL.href}>{EMAIL.display}</a></dd>
+      </div>
+    </dl>
 
     <noscript>
       <p class="cta__noscript">{f.noscript}</p>

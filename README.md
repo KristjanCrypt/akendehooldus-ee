@@ -48,6 +48,10 @@ src/
     Services.astro            staged service scenes (alternating stills)
     QuoteForm.astro           quote request form (fields, files, states)
     Fenestra.astro            Fenestra maintenance info block (heading + line)
+    PricesPreview.astro       home price teaser (3 rows from the price data)
+    PartsPreview.astro        home spare-parts strip (4 products)
+    PriceTable.astro          full price table for /hinnakiri
+    ProductCard.astro         one catalogue entry with variants and an ask-about-fit button
     FinalCta.astro            contact section that hosts the quote form
     Footer.astro              contact + labelled company-data placeholders
   pages/
@@ -55,6 +59,8 @@ src/
     en/index.astro            EN  → /en/  ([TRANSLATION PENDING])
     fi/index.astro            FI  → /fi/  ([TRANSLATION PENDING])
   content/form.ts             form labels, hints, errors and states (ET/EN/FI)
+  content/prices.ts           the single source for every price and unit
+  content/products.ts         eight Fenestra spare-part groups with real photos
   scripts/motion.ts           motion entry point (see below)
   scripts/quote.ts            form behaviour: validation, files, submit states
   styles/global.css           design tokens + all section styles

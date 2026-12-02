@@ -1,0 +1,63 @@
+---
+import { PART_NOTES, type Product } from '../content/products';
+import { formatAmount } from '../content/prices';
+import type { Locale } from '../content/site';
+
+interface Props {
+  product: Product;
+  locale: Locale;
+}
+
+const { product, locale } = Astro.props;
+const notes = PART_NOTES[locale];
+const unit = notes.unit[product.unit];
+const price = (amount: string): string => `${formatAmount(amount)} €`;
+---
+
+<article class="part-card" id={`part-${product.slug}`}>
+  <figure class="part-card__media">
+    <img
+      src={product.image}
+      alt={product.alt[locale]}
+      width="900"
+      height="676"
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+
+  <div class="part-card__body">
+    <h3 class="part-card__name">{product.name[locale]}</h3>
+    <p class="part-card__desc">{product.desc[locale]}</p>
+
+    <ul class="part-card__prices">
+      {
+        product.variants ? (
+          product.variants.map((variant) => (
+            <li>
+              <span class="part-card__variant">{variant.label[locale]}</span>
+              <span class="part-card__amount">
+                {price(variant.amount)} <span class="part-card__unit">/ {unit}</span>
+              </span>
+            </li>
+          ))
+        ) : product.amount ? (
+          <li>
+            <span class="part-card__amount">
+              {price(product.amount)} <span class="part-card__unit">/ {unit}</span>
+            </span>
+          </li>
+        ) : (
+          <li>
+            <span class="part-card__amount">{notes.priceOnRequest}</span>
+          </li>
+        )
+      }
+    </ul>
+
+    <button class="part-card__ask" type="button" data-quote-product={product.name[locale]}>
+      {notes.ask}
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</article>

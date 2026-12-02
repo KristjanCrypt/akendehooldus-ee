@@ -1,0 +1,51 @@
+---
+import { PRODUCTS } from '../content/products';
+import { PATHS, type Locale, type SiteContent } from '../content/site';
+
+interface Props {
+  copy: SiteContent['partsPreview'];
+  locale: Locale;
+}
+
+const { copy, locale } = Astro.props;
+const featured = ['siseraami-lukud', 'lengi-raamitihendid', 'sissepressitavad-lingid', 'lukuaukude-katted']
+  .map((slug) => PRODUCTS.find((product) => product.slug === slug))
+  .filter((product): product is NonNullable<typeof product> => Boolean(product));
+---
+
+<section class="preview preview--parts section" aria-labelledby="parts-preview-heading">
+  <div class="shell">
+    <div class="preview__head" data-reveal>
+      <p class="kicker">{copy.kicker}</p>
+      <h2 class="preview__heading" id="parts-preview-heading">{copy.heading}</h2>
+      <p class="preview__text">{copy.text}</p>
+    </div>
+
+    <ul class="parts-strip" data-reveal>
+      {
+        featured.map((product) => (
+          <li class="parts-strip__item">
+            <a href={`${PATHS.parts[locale]}#part-${product.slug}`}>
+              <figure class="parts-strip__media">
+                <img
+                  src={product.image}
+                  alt={product.alt[locale]}
+                  width="900"
+                  height="676"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <span class="parts-strip__name">{product.name[locale]}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a class="btn btn--ghost preview__cta" href={PATHS.parts[locale]}>
+      {copy.cta}
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

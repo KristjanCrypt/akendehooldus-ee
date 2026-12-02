@@ -237,3 +237,21 @@ Mõlemad soojalt gradeeritud (`rs +0.04 / bs −0.025`), et sobida ülejäänud 
 **Jalus:** menüüs ainult Teenused ja Kontakt, keeled ühel real ka desktopil (varem vertikaalselt), kontaktandmed ja copyright alles. Jalus 293 px desktopil, 393 px mobiilis.
 
 **Kontrollid:** 360/390/412 px overflow 0; päis 63 px mobiilis; pakkumisvorm avaneb ja sulgub, pärast sulgemist kerib leht ja navilingid töötavad; ET/EN/FI päised, Fenestra plokk ja jalus; e-posti saatmise loogika muutmata.
+
+---
+
+## 15. Päris teenuseinfo, hinnakiri ja tarvikute kataloog (üheksas pass)
+
+**Allikad (loetud enne rakendamist):** akendehooldus.ee avaleht, /hinnakiri/, /teenused/akende-hooldus-ja-remont/, /teenused/puitakende-parandustood/, /teenused/klaaspakettide-vahetus/, /muuk/ ning kõik kaheksa tootelehte (/tarvikud/…). Hinnad, variandid ja ühikud võetud otse vastavatelt lehtedelt.
+
+**Avaleht:** teenuste intro nimetab puit-, puitalumiinium- ja plastikaknaid; iga teenus sai „probleem → lahendus“ teksti ja konkreetsete tegevuste loetelu (suluste õlitamine, mehhanismide remont/vahetus, linkide ja tarvikute vahetus, lükanduste rullikud, puitraamide mõrad, reguleerimine, tihendid, klaaspaketid, silikoon). Klaaspakettide juures on mõõdistamine, defekteerimisakt ja kindlustuse hinnapakkumine; lisatud, et hüvitise otsustab kindlustusselts. Trust-sektsiooni lisandus „Meist“ plokk: WINFIX OÜ, registrikood 14297825, KMKR EE102031537, hooldustehnik Mihkel Tuisk, kümme aastat Fenestra AS-iga seotud kogemus (ettevõtte vanusena seda ei esitata). Avalehel on hinnakirja eelvaade (3 rida + „Vaata hinnakirja“) ja tarvikute riba (4 toodet + „Vaata kataloogi“).
+
+**/hinnakiri** (ET/EN/FI): 11 rida täpselt allika tingimustega — kohaletulek 40 € (esimene aken sisaldub, kuni 35 km), hooldus 10 € alates teisest avatavast poolest, Soome tüüpi kaheraamilised kokkuleppel, PVC tihendivahetus 30 €/avatav pool, puitakna/ukse oma 20 €, lingid alates 10 €, klaaspaketid kokkuleppel, silikoon 40 €/h, sulused kokkuleppel, PVC tihend 2,80 €/jm, puitakende tihend 2,50–5 €/jm. Hind ütleb „lisandub käibemaks“, käibemaksumäära ei arvutata. Kõik numbrid on ühes failis (`src/content/prices.ts`), avalehe eelvaade ja hinnakirjaleht loevad sealt.
+
+**/tarvikud** (ET/EN/FI): kaheksa tooterühma originaalfotodega (kohapeal alla laetud ja kärbitud, mitte hotlink), variandid ja hinnad tootelehtedelt. Iga toote juures „Küsi sobivust“, mis avab sama pakkumisvormi ja lisab sõnumisse valitud toote nime; juba sisestatud andmed jäävad alles. Lehel on juhis foto lisamise kohta. Ostukorvi ega makselahendust ei lisatud.
+
+**Navigatsioon:** arvutis Teenused · Hinnakiri · Tarvikud · Kontakt + ET/EN/FI; telefonis ainult logo ja keeled. Alamlehtedelt viivad Teenused/Kontakt avalehe sektsioonidesse, logo avalehele. Keelevalik jääb samale lehele. Kõik „Küsi pakkumist“ nupud (sh alamlehtedel ja mobiiliribal) avavad modaali.
+
+**Aadress:** allikad on vastuolus — avalehe jalus ütleb Harju maakond, Harku vald, Vääna-Jõesuu küla, Rubiini tee 13, „Kasulikku“ lehel on teine, Tallinna aadress. Ühtegi aadressi näidisesse ei pandud; kinnitamist vajab.
+
+**Kontrollid:** kõik 9 lehte avanevad otse URL-ilt (ET/EN/FI × avaleht/hinnakiri/tarvikud); keelevalik viib sama lehe teise keelde; navilingid alamlehtelt avalehe sektsiooni (maandus 198 px, päis 84 px); logo alamlehelt avalehele, avalehel `#top`; hinnatabelis 11 rida õigete ühikute ja tingimustega; toote-eeltäitmine ET/EN/FI; modaal avaneb ja sulgub, andmed püsivad; 360/390/412 px overflow 0 kõigil kolmel lehel; `tsc --noEmit` ja build puhtad.

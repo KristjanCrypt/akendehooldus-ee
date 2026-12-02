@@ -292,17 +292,35 @@ function initQuoteForm(form: HTMLFormElement): void {
     }
   };
 
+  const openDialog = (trigger: HTMLElement): void => {
+    opener = trigger;
+    savedScroll = window.scrollY;
+    document.documentElement.classList.add('is-quote-open');
+    document.dispatchEvent(new CustomEvent('quote:open'));
+    if (!dialog.open) dialog.showModal();
+    // Focus the close button, not a field: on phones that would raise the
+    // keyboard the moment the dialog appears.
+    dialog.querySelector<HTMLElement>('[data-quote-close]')?.focus({ preventScroll: true });
+  };
+
   document.querySelectorAll<HTMLElement>('[data-quote-open]').forEach((trigger) => {
     trigger.addEventListener('click', (event) => {
       event.preventDefault();
-      opener = trigger;
-      savedScroll = window.scrollY;
-      document.documentElement.classList.add('is-quote-open');
-      document.dispatchEvent(new CustomEvent('quote:open'));
-      if (!dialog.open) dialog.showModal();
-      // Focus the close button, not a field: on phones that would raise the
-      // keyboard the moment the dialog appears.
-      dialog.querySelector<HTMLElement>('[data-quote-close]')?.focus({ preventScroll: true });
+      openDialog(trigger);
+    });
+  });
+
+  // Catalogue: open the same form with the chosen part already in the message.
+  // Anything the visitor typed stays untouched.
+  document.querySelectorAll<HTMLElement>('[data-quote-product]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const product = button.dataset.quoteProduct ?? '';
+      const line = (i18n.productAsk ?? '{product}').replace('{product}', product);
+      const current = message.value.trim();
+      if (!current) message.value = line;
+      else if (!current.includes(product)) message.value = `${current}\n${line}`;
+      message.dispatchEvent(new Event('input', { bubbles: true }));
+      openDialog(button);
     });
   });
 
