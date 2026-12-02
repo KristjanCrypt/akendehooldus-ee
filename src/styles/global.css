@@ -1581,7 +1581,6 @@ html.is-quote-open .contactbar {
 
 .footer__email {
   display: inline-block;
-  margin-top: 0.3rem;
   font-size: 0.86rem;
   color: var(--paper-dim);
   text-decoration: none;
@@ -2086,6 +2085,17 @@ html.is-quote-open .contactbar {
 
 .footer a:hover {
   color: var(--paper);
+}
+
+.footer__col--phone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.footer__col--phone .footer__label {
+  margin-bottom: 0.4rem;
 }
 
 .footer__phone {
