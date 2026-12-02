@@ -5,6 +5,7 @@ export interface FormContent {
   close: string;
   noscript: string;
   productAsk: string;
+  closeDialog: string;
   eyebrow: string;
   intro: string;
   requiredNote: string;
@@ -51,6 +52,7 @@ const et: FormContent = {
   close: 'Sulge',
   noscript: 'Vorm vajab JavaScripti. Helista meile: +372 5633 4505.',
   productAsk: 'Soovin täpsustada toote „{product}“ sobivust oma aknale.',
+  closeDialog: 'Sulge aken',
   eyebrow: 'Pakkumispäring',
   intro: 'Kirjuta, mis aknaga on tegu — vastame esimesel võimalusel.',
   requiredNote: 'Tärniga väljad on kohustuslikud.',
@@ -101,6 +103,7 @@ const en: FormContent = {
   close: 'Close',
   noscript: 'The form needs JavaScript. Call us: +372 5633 4505.',
   productAsk: 'I would like to confirm that “{product}” fits my window.',
+  closeDialog: 'Close',
   eyebrow: 'Quote request',
   intro: 'Tell us about the window — we reply as soon as we can.',
   requiredNote: 'Fields marked with an asterisk are required.',
@@ -151,6 +154,7 @@ const fi: FormContent = {
   close: 'Sulje',
   noscript: 'Lomake vaatii JavaScriptin. Soita meille: +372 5633 4505.',
   productAsk: 'Haluan varmistaa, sopiiko tuote “{product}” ikkunaani.',
+  closeDialog: 'Sulje',
   eyebrow: 'Tarjouspyyntö',
   intro: 'Kerro ikkunasta — vastaamme mahdollisimman pian.',
   requiredNote: 'Tähdellä merkityt kentät ovat pakollisia.',

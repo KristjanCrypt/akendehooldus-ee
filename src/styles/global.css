@@ -937,6 +937,16 @@ html.is-quote-open .contactbar {
   animation: qdialog-in 220ms var(--ease);
 }
 
+.qdialog.is-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  width: auto;
+  height: auto;
+  max-height: none;
+  margin: 0;
+}
+
 .qdialog::backdrop {
   background: rgba(7, 11, 15, 0.62);
   backdrop-filter: blur(3px);
@@ -1274,6 +1284,29 @@ html.is-quote-open .contactbar {
   margin: 0;
   font-size: 0.76rem;
   color: rgba(244, 236, 223, 0.5);
+}
+
+.quote__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.72rem 1rem;
+  border: 1px solid rgba(244, 236, 223, 0.22);
+  background: transparent;
+  color: var(--paper-dim);
+  font: inherit;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.quote__dismiss:hover,
+.quote__dismiss:focus-visible {
+  color: var(--paper);
+  border-color: rgba(244, 236, 223, 0.5);
 }
 
 .quote__alt {

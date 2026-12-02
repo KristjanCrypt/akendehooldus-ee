@@ -279,13 +279,32 @@ function initQuoteForm(form: HTMLFormElement): void {
   let opener: HTMLElement | null = null;
   let savedScroll = 0;
 
-  const closeDialog = (): void => {
-    if (!dialog.open) return;
-    dialog.close();
+  const unlockPage = (): void => {
     document.documentElement.classList.remove('is-quote-open');
     document.dispatchEvent(new CustomEvent('quote:close'));
+  };
+
+  /** Closes the dialog and always releases the page lock, whatever state it is in. */
+  const closeDialog = (): void => {
+    const wasOpen = dialog.open || dialog.hasAttribute('open');
+    if (!wasOpen) {
+      // Nothing to close — but a stale lock would freeze the whole page.
+      unlockPage();
+      return;
+    }
+
+    try {
+      if (dialog.open) dialog.close();
+    } catch {
+      /* older engines: fall through to removing the attribute */
+    }
+    dialog.removeAttribute('open');
+    dialog.classList.remove('is-fallback');
+
+    unlockPage();
     window.scrollTo(0, savedScroll);
     opener?.focus({ preventScroll: true });
+
     if (sent) {
       resetAll();
       sent = false;
@@ -295,9 +314,22 @@ function initQuoteForm(form: HTMLFormElement): void {
   const openDialog = (trigger: HTMLElement): void => {
     opener = trigger;
     savedScroll = window.scrollY;
-    document.documentElement.classList.add('is-quote-open');
     document.dispatchEvent(new CustomEvent('quote:open'));
-    if (!dialog.open) dialog.showModal();
+
+    if (!dialog.open && !dialog.hasAttribute('open')) {
+      try {
+        dialog.showModal();
+      } catch {
+        // Engines without showModal(): render it as a fixed overlay instead of
+        // leaving a lock with nothing on screen.
+        dialog.setAttribute('open', '');
+        dialog.classList.add('is-fallback');
+      }
+    }
+
+    // Lock only once the dialog is actually there, so a failed open can never
+    // freeze the page.
+    document.documentElement.classList.add('is-quote-open');
     // Focus the close button, not a field: on phones that would raise the
     // keyboard the moment the dialog appears.
     dialog.querySelector<HTMLElement>('[data-quote-close]')?.focus({ preventScroll: true });
@@ -324,7 +356,9 @@ function initQuoteForm(form: HTMLFormElement): void {
     });
   });
 
-  dialog.querySelector('[data-quote-close]')?.addEventListener('click', closeDialog);
+  dialog
+    .querySelectorAll('[data-quote-close], [data-quote-close-text]')
+    .forEach((button) => button.addEventListener('click', closeDialog));
 
   // Esc is handled by the platform; intercept so we can restore the page.
   dialog.addEventListener('cancel', (event) => {
@@ -332,10 +366,16 @@ function initQuoteForm(form: HTMLFormElement): void {
     closeDialog();
   });
 
-  // Clicking the backdrop must not close the dialog (native dialog already
-  // ignores it; this guards against future pointer styles).
+  // Tapping the dimmed backdrop is the gesture people try first on desktop;
+  // inside the dialog every click targets a child, so this only fires outside.
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) event.stopPropagation();
+    if (event.target === dialog) closeDialog();
+  });
+
+  // Back/forward cache restores the DOM with the lock class still on <html>.
+  // If no dialog is open, release it.
+  window.addEventListener('pageshow', () => {
+    if (!dialog.open && !dialog.hasAttribute('open')) unlockPage();
   });
 }
 
