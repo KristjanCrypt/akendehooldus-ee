@@ -47,7 +47,9 @@ def rewrite_html(text: str, base: str) -> str:
         return match.group(0)
 
     text = URL_ATTR.sub(attr_sub, text)
-    return SRCSET_ATTR.sub(attr_sub, text)
+    text = SRCSET_ATTR.sub(attr_sub, text)
+    # The preview must never compete with the real site in search results.
+    return text.replace("<head>", '<head>\n    <meta name="robots" content="noindex, nofollow" />', 1)
 
 
 def rewrite_css(text: str, base: str) -> str:
@@ -81,6 +83,8 @@ def main() -> int:
             changed += 1
 
     (out / ".nojekyll").write_text("", encoding="utf-8")
+    # Belt and braces: crawlers that ignore the meta tag still get told no.
+    (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     print(f"{changed} files rewritten for {base}")
     return 0
 
