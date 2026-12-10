@@ -142,7 +142,16 @@ export interface SiteContent {
       tableLabels: { service: string; price: string; condition: string };
       cta: string;
     };
-    parts: PageIntro & { hint: string; backHome: string };
+    parts: PageIntro & {
+      hint: string;
+      backHome: string;
+      work: {
+        kicker: string;
+        heading: string;
+        text: string;
+        alts: [string, string, string];
+      };
+    };
   };
 }
 
@@ -333,6 +342,16 @@ const et: SiteContent = {
         'Fenestra akende tihendid, lingid, lukud ja pinnakilbid. Võrdle tootefotot oma akna detailiga ja küsi sobivust.',
       hint: 'Lisa foto olemasolevast detailist, et saaksime sobivust täpsustada.',
       backHome: 'Avaleht',
+      work: {
+        kicker: 'Päris töölt',
+        heading: 'Klaaspaketi vahetus',
+        text: 'Raam tuleb lengist välja ja läheb trellidele. Uus pakett istub vana asemele, klaasi hoiavad vaakumtõstukid, ja raam läheb tagasi avasse.',
+        alts: [
+          'Klaaspakett paigaldatakse vanasse puitraami, klaasi hoiavad vaakumtõstukid.',
+          'Töömees kannab klaaspaketiga raami paigalduskohani.',
+          'Valmis klaaspakett seisab lengi kõrval enne paigaldamist.',
+        ],
+      },
     },
   },
 };
@@ -510,6 +529,16 @@ const en: SiteContent = {
         'Seals, handles, locks and cover caps for Fenestra windows. Compare the product photo with the part on your window and ask about fit.',
       hint: 'Attach a photo of the existing part so we can confirm the fit.',
       backHome: 'Home',
+      work: {
+        kicker: 'From the job',
+        heading: 'Glass unit replacement',
+        text: 'The sash comes out of the frame and onto trestles. The new unit takes the old one’s place, lifted with suction cups, and the frame goes back into the opening.',
+        alts: [
+          'A new glass unit being fitted into the old timber sash, held by suction cups.',
+          'A technician carrying a sash with a new glass unit to the opening.',
+          'The finished glass unit standing next to the frame before fitting.',
+        ],
+      },
     },
   },
 };
@@ -691,6 +720,16 @@ const fi: SiteContent = {
         'Fenestra-ikkunoiden tiivisteet, kahvat, lukot ja peitelevyt. Vertaa tuotekuvaa ikkunasi osaan ja kysy sopivuutta.',
       hint: 'Lisää kuva olemassa olevasta osasta, jotta voimme varmistaa sopivuuden.',
       backHome: 'Etusivu',
+      work: {
+        kicker: 'Suoraan työmaalta',
+        heading: 'Lasielementin vaihto',
+        text: 'Puite irtoaa karmista ja nostetaan pukkien päälle. Uusi elementti asettuu vanhan tilalle imukuppien varassa, ja puite palaa aukkoon.',
+        alts: [
+          'Uusi lasielementti asennetaan vanhaan puitekehykseen imukuppien varassa.',
+          'Asentaja kantaa lasielementillä varustettua puitekehystä asennuspaikalle.',
+          'Valmis lasielementti seisoo karmin vieressä ennen asennusta.',
+        ],
+      },
     },
   },
 };

@@ -1812,6 +1812,74 @@ html.is-quote-open .contactbar {
   border-bottom-color: var(--accent);
 }
 
+/* ------------------------------------------------------- work photos */
+
+.work {
+  margin-top: clamp(2rem, 5vw, 3.4rem);
+  padding-top: clamp(1.6rem, 4vw, 2.4rem);
+  border-top: 1px solid rgba(13, 21, 29, 0.14);
+}
+
+.work__head {
+  max-width: 54ch;
+}
+
+.work__heading {
+  margin-top: 0.5rem;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.work__text {
+  margin-top: 0.6rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(13, 21, 29, 0.72);
+}
+
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.4rem, 1vw, 0.8rem);
+  margin-top: 1.4rem;
+}
+
+.work__item figure {
+  margin: 0;
+  height: 100%;
+}
+
+.work__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid rgba(13, 21, 29, 0.14);
+}
+
+@media (max-width: 640px) {
+  /* Swipeable strip: three portraits at 360 px would be thumbnails. */
+  .work__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 0.3rem;
+  }
+
+  .work__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work__item {
+    scroll-snap-align: start;
+  }
+}
+
 /* --------------------------------------------------------- price table */
 
 .price-table-wrap {

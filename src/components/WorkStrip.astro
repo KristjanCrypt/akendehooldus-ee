@@ -1,0 +1,40 @@
+---
+import type { SiteContent } from '../content/site';
+
+interface Props {
+  work: SiteContent['pages']['parts']['work'];
+}
+
+const { work } = Astro.props;
+const shots = ['work-01', 'work-02', 'work-03'] as const;
+---
+
+<section class="work" aria-labelledby="work-heading">
+  <div class="work__head">
+    <p class="kicker">{work.kicker}</p>
+    <h2 class="work__heading" id="work-heading">{work.heading}</h2>
+    <p class="work__text">{work.text}</p>
+  </div>
+
+  <ul class="work__grid">
+    {
+      shots.map((id, index) => (
+        <li class="work__item">
+          <figure>
+            <picture>
+              <source srcset={`/media/work/${id}.webp`} type="image/webp" />
+              <img
+                src={`/media/work/${id}.jpg`}
+                alt={work.alts[index]}
+                width="720"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>

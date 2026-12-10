@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import WorkStrip from '../../components/WorkStrip.astro';
 import { PART_NOTES, PRODUCTS } from '../../content/products';
 import { content, EMAIL, PATHS, PHONE } from '../../content/site';
 
@@ -38,6 +39,8 @@ const notes = PART_NOTES.en;
           ))
         }
       </ul>
+
+      <WorkStrip work={page.work} />
 
       <div class="page-foot">
         <div class="page-actions">
